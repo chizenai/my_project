@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集 | Portfolio</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#000000',
+                        'secondary': '#ffffff',
+                        'gray-light': '#f5f5f5',
+                        'gray-medium': '#e0e0e0',
+                        'gray-dark': '#333333',
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            }
+            .perspective-1000 {
+                perspective: 1000px;
+            }
+            .preserve-3d {
+                transform-style: preserve-3d;
+            }
+            .backface-hidden {
+                backface-visibility: hidden;
+            }
+            .glass-effect {
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+    <!-- 基础样式 -->
+    <style>
+        /* 预加载层样式 */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* 3D卡片样式 */
+        .portfolio-card {
+            position: relative;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .portfolio-card:hover::before {
+            opacity: 1;
+        }
+
+        /* 链接下划线动画 */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            transition: font-weight 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 隐藏滚动条但保持功能 */
+        body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 文字动画隐藏初始状态 */
+        .animated-text {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* 逐字动画 */
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-sans overflow-x-hidden">
+    <!-- 预加载层 -->
+    <div id="preloader">
+        <div class="flex items-center justify-center w-full">
+            <div class="text-center">
+                <div class="mb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-widest uppercase" id="preloader-text">
+                        <span class="inline-block mr-4" id="preloader-text-1">PORT</span>
+                        <span class="inline-block" id="preloader-text-2">FOLIO</span>
+                    </h1>
+                </div>
+                <div class="text-2xl md:text-4xl font-light tracking-wider" id="loader-progress">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="container mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold tracking-wider nav-link">PORTFOLIO</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#hero" class="nav-link">首页</a>
+                <a href="#portfolio" class="nav-link">作品集</a>
+                <a href="#about" class="nav-link">关于我</a>
+                <a href="#contact" class="nav-link">联系方式</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 glass-effect border-t border-gray-light">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="#hero" class="py-2 nav-link">首页</a>
+                <a href="#portfolio" class="py-2 nav-link">作品集</a>
+                <a href="#about" class="py-2 nav-link">关于我</a>
+                <a href="#contact" class="py-2 nav-link">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容容器 -->
+    <div id="main-content" class="opacity-0">
+        <!-- Hero 区域 -->
+        <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-24">
+            <div class="container mx-auto text-center max-w-4xl">
+                <h1 id="hero-title" class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
+                    创意设计师
+                </h1>
+                <p id="hero-subtitle" class="text-xl md:text-2xl font-light mb-12 max-w-2xl mx-auto animated-text">
+                    专注于用户体验与界面设计，创造简约而不简单的数字产品
+                </p>
+                <a href="#portfolio" class="inline-block px-8 py-4 border border-black hover:bg-black hover:text-white transition-colors duration-300 animated-text">
+                    查看作品集
+                </a>
+            </div>
+        </section>
+
+        <!-- 作品集区域 -->
+        <section id="portfolio" class="py-24 px-6 bg-gray-light">
+            <div class="container mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center animated-text">作品集</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 作品集卡片 1 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20web%20design%20mockup%20black%20and%20white&image_size=square_hd" alt="项目1" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">简约网站设计</h3>
+                                <p class="text-gray-dark font-light">为科技初创公司设计的响应式网站</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品集卡片 2 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20app%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目2" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">移动应用界面</h3>
+                                <p class="text-gray-dark font-light">健康追踪应用的用户界面设计</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品集卡片 3 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=brand%20identity%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目3" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">品牌标识设计</h3>
+                                <p class="text-gray-dark font-light">高端时尚品牌的视觉识别系统</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品集卡片 4 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ecommerce%20website%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目4" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">电商平台设计</h3>
+                                <p class="text-gray-dark font-light">极简风格的在线购物体验</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品集卡片 5 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dashboard%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目5" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">数据仪表盘</h3>
+                                <p class="text-gray-dark font-light">金融数据分析平台的界面设计</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品集卡片 6 -->
+                    <div class="portfolio-card perspective-1000">
+                        <div class="bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                            <div class="h-64 bg-gray-medium overflow-hidden">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=landing%20page%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目6" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">落地页设计</h3>
+                                <p class="text-gray-dark font-light">产品发布的高转化落地页</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我区域 -->
+        <section id="about" class="py-24 px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center animated-text">关于我</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <div class="aspect-square bg-gray-light overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20photography%20black%20and%20white%20minimalist&image_size=square_hd" alt="个人照片" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <p class="text-lg font-light mb-6 animated-text">
+                            我是一名专注于用户体验和界面设计的创意设计师，拥有超过5年的行业经验。我相信好的设计应该是隐形的，能够让用户自然地完成任务，而不是被设计本身所干扰。
+                        </p>
+                        <p class="text-lg font-light mb-6 animated-text">
+                            我的设计理念是"少即是多"，通过极简的设计语言创造出富有层次感和深度的视觉体验。我擅长将复杂的问题简化，通过精心设计的交互和视觉元素，创造出既美观又实用的数字产品。
+                        </p>
+                        <div class="mt-8">
+                            <h3 class="text-xl font-bold mb-4 animated-text">技能专长</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">UI/UX 设计</span>
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">品牌设计</span>
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">交互设计</span>
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">响应式设计</span>
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">设计系统</span>
+                                <span class="px-4 py-2 border border-gray-medium text-sm font-light animated-text">原型设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式区域 -->
+        <section id="contact" class="py-24 px-6 bg-gray-light">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center animated-text">联系方式</h2>
+                <div class="flex flex-col md:flex-row gap-12">
+                    <div class="w-full md:w-1/2">
+                        <p class="text-lg font-light mb-8 animated-text">
+                            如果你有任何项目想法或合作意向，欢迎随时联系我。我会尽快回复你的消息。
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 animated-text">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <a href="mailto:hello@example.com" class="nav-link">hello@example.com</a>
+                            </div>
+                            <div class="flex items-center gap-4 animated-text">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <a href="tel:+86123456789" class="nav-link">+86 123 456 789</a>
+                            </div>
+                            <div class="flex items-center gap-4 animated-text">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span class="font-light">中国，上海</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-light mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-medium focus:outline-none focus:border-black transition-colors duration-300 font-light" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-light mb-2">邮箱</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-medium focus:outline-none focus:border-black transition-colors duration-300 font-light" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-light mb-2">留言</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-medium focus:outline-none focus:border-black transition-colors duration-300 font-light resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-6 py-3 bg-black text-white hover:bg-gray-dark transition-colors duration-300 font-light">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="py-8 px-6 border-t border-gray-light">
+            <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm font-light mb-4 md:mb-0">© 2026 个人作品集. 保留所有权利.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="nav-link text-sm font-light">微博</a>
+                    <a href="#" class="nav-link text-sm font-light">微信</a>
+                    <a href="#" class="nav-link text-sm font-light">LinkedIn</a>
+                    <a href="#" class="nav-link text-sm font-light">Dribbble</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 等待 DOM 加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 注册 ScrollTrigger 插件
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ========== 预加载动画 ==========
+            function initPreloader() {
+                const preloader = document.getElementById('preloader');
+                const preloaderText1 = document.getElementById('preloader-text-1');
+                const preloaderText2 = document.getElementById('preloader-text-2');
+                const loaderProgress = document.getElementById('loader-progress');
+                const mainContent = document.getElementById('main-content');
+
+                // 设置初始状态
+                gsap.set(preloaderText1, { x: -50, opacity: 0 });
+                gsap.set(preloaderText2, { x: 50, opacity: 0 });
+
+                // 创建时间线
+                const tl = gsap.timeline();
+
+                // 文字拆分动画
+                tl.to(preloaderText1, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.5)
+                  .to(preloaderText2, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.5);
+
+                // 进度数字动画
+                const progressObj = { progress: 0 };
+                gsap.to(progressObj, {
+                    progress: 100,
+                    duration: 2,
+                    ease: "power1.out",
+                    onUpdate: function() {
+                        loaderProgress.textContent = Math.round(progressObj.progress) + '%';
+                    },
+                    onComplete: function() {
+                        // 预加载层淡出
+                        gsap.to(preloader, {
+                            opacity: 0,
+                            duration: 0.8,
+                            onComplete: function() {
+                                preloader.style.display = 'none';
+                                // 显示主要内容
+                                gsap.to(mainContent, {
+                                    opacity: 1,
+                                    duration: 1,
+                                    onComplete: function() {
+                                        // 初始化其他动画
+                                        initAnimations();
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+
+            // ========== 文字动画 ==========
+            function initAnimations() {
+                // Hero 标题逐字动画
+                const heroTitle = document.getElementById('hero-title');
+                if (heroTitle) {
+                    // 将标题文字拆分为单个字符
+                    const text = heroTitle.textContent;
+                    heroTitle.innerHTML = '';
+                    
+                    for (let i = 0; i < text.length; i++) {
+                        const char = document.createElement('span');
+                        char.className = 'char';
+                        char.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+                        heroTitle.appendChild(char);
+                    }
+
+                    // 逐字波浪式上浮淡入
+                    gsap.to('.char', {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        stagger: 0.05,
+                        ease: "power2.out",
+                        delay: 0.3
+                    });
+                }
+
+                // Hero 副标题和按钮动画
+                gsap.to('#hero-subtitle', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    delay: 1
+                });
+
+                gsap.to('#hero .animated-text', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    stagger: 0.2,
+                    delay: 1.2
+                });
+
+                // 滚动触发的文字动画
+                gsap.utils.toArray('.animated-text').forEach(element => {
+                    gsap.fromTo(element, 
+                        { opacity: 0, y: 30 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1,
+                            ease: "power2.out",
+                            scrollTrigger: {
+                                trigger: element,
+                                start: 'top 85%',
+                                toggleActions: 'play none none none'
+                            }
+                        }
+                    );
+                });
+
+                // ========== 3D卡片效果 ==========
+                const cards = document.querySelectorAll('.portfolio-card');
+                
+                cards.forEach(card => {
+                    card.addEventListener('mousemove', function(e) {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        // 计算中心偏移量
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        
+                        // 计算旋转角度 (最大 15 度)
+                        const rotateX = (y - centerY) / centerY * -15;
+                        const rotateY = (x - centerX) / centerX * 15;
+                        
+                        // 应用 3D 变换
+                        gsap.to(card, {
+                            rotateX: rotateX,
+                            rotateY: rotateY,
+                            duration: 0.3,
+                            ease: "power2.out"
+                        });
+                        
+                        // 更新光影渐变位置
+                        const lightX = (x / rect.width) * 100;
+                        const lightY = (y / rect.height) * 100;
+                        
+                        const gradient = `linear-gradient(${135 + (rotateY * 2)}deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) ${50 + lightX/4}%)`;
+                        
+                        // 找到卡片的伪元素并更新渐变
+                        const cardInner = card.querySelector('div');
+                        if (cardInner) {
+                            cardInner.style.backgroundImage = gradient;
+                        }
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        // 重置 3D 变换
+                        gsap.to(card, {
+                            rotateX: 0,
+                            rotateY: 0,
+                            duration: 0.5,
+                            ease: "power2.out"
+                        });
+                        
+                        // 重置光影渐变
+                        const cardInner = card.querySelector('div');
+                        if (cardInner) {
+                            cardInner.style.backgroundImage = '';
+                        }
+                    });
+                });
+
+                // ========== 导航栏滚动效果 ==========
+                const navbar = document.getElementById('navbar');
+                
+                // 监听滚动事件
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: 'body',
+                        start: 'top -80',
+                        end: 99999,
+                        toggleActions: 'play none none reverse'
+                    }
+                })
+                .to(navbar, {
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    backdropFilter: 'blur(10px)',
+                    boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
+                    duration: 0.3,
+                    ease: "power1.out"
+                });
+
+                // ========== 平滑滚动 ==========
+                // 导航链接点击事件
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            // 使用 GSAP 平滑滚动
+                            gsap.to(window, {
+                                duration: 1,
+                                scrollTo: {
+                                    y: targetElement,
+                                    offsetY: 0
+                                },
+                                ease: "power3.inOut"
+                            });
+                            
+                            // 关闭移动菜单（如果打开）
+                            const mobileMenu = document.getElementById('mobile-menu');
+                            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+
+                // ========== 鼠标跟随视差效果 ==========
+                const parallaxElements = document.querySelectorAll('section');
+                
+                document.addEventListener('mousemove', function(e) {
+                    const mouseX = e.clientX / window.innerWidth - 0.5;
+                    const mouseY = e.clientY / window.innerHeight - 0.5;
+                    
+                    parallaxElements.forEach(element => {
+                        // 只有在视口中的元素才应用视差效果
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            // 轻微的视差效果，不影响阅读
+                            gsap.to(element, {
+                                x: mouseX * 10,
+                                y: mouseY * 5,
+                                duration: 1,
+                                ease: "power2.out"
+                            });
+                        }
+                    });
+                });
+
+                // ========== 移动端菜单 ==========
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                
+                if (mobileMenuBtn && mobileMenu) {
+                    mobileMenuBtn.addEventListener('click', function() {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+                }
+
+                // ========== 表单提交 ==========
+                const contactForm = document.getElementById('contact-form');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        
+                        // 简单的表单提交动画
+                        const submitBtn = this.querySelector('button[type="submit"]');
+                        const originalText = submitBtn.textContent;
+                        
+                        submitBtn.textContent = '发送中...';
+                        submitBtn.disabled = true;
+                        
+                        // 模拟提交
+                        setTimeout(() => {
+                            submitBtn.textContent = '发送成功！';
+                            submitBtn.classList.add('bg-green-600');
+                            
+                            // 重置表单
+                            setTimeout(() => {
+                                submitBtn.textContent = originalText;
+                                submitBtn.disabled = false;
+                                submitBtn.classList.remove('bg-green-600');
+                                contactForm.reset();
+                            }, 2000);
+                        }, 1000);
+                    });
+                }
+            }
+
+            // 初始化预加载动画
+            initPreloader();
+        });
+    </script>
+</body>
+</html>
