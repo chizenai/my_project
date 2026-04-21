@@ -681,12 +681,6 @@
                 
                 // 监听滚动事件
                 window.addEventListener('scroll', updateNavbarStyle);
-                
-                // 监听主题切换事件
-                const themeToggle = document.getElementById('theme-toggle');
-                themeToggle.addEventListener('click', function() {
-                    setTimeout(updateNavbarStyle, 10);
-                });
 
                 // ========== 平滑滚动 ==========
                 // 导航链接点击事件
@@ -797,6 +791,9 @@
                     } else {
                         localStorage.setItem('theme', 'light');
                     }
+                    
+                    // 更新导航栏样式
+                    setTimeout(updateNavbarStyle, 10);
                 });
 
                 // ========== 作品集筛选 ==========
