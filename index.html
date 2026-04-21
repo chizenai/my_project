@@ -711,27 +711,7 @@
                     });
                 });
 
-                // ========== 鼠标跟随视差效果 ==========
-                const parallaxElements = document.querySelectorAll('section');
-                
-                document.addEventListener('mousemove', function(e) {
-                    const mouseX = e.clientX / window.innerWidth - 0.5;
-                    const mouseY = e.clientY / window.innerHeight - 0.5;
-                    
-                    parallaxElements.forEach(element => {
-                        // 只有在视口中的元素才应用视差效果
-                        const rect = element.getBoundingClientRect();
-                        if (rect.top < window.innerHeight && rect.bottom > 0) {
-                            // 轻微的视差效果，不影响阅读
-                            gsap.to(element, {
-                                x: mouseX * 10,
-                                y: mouseY * 5,
-                                duration: 1,
-                                ease: "power2.out"
-                            });
-                        }
-                    });
-                });
+                // 已移除鼠标跟随视差效果，以提升页面滑动性能
 
                 // ========== 移动端菜单 ==========
                 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
