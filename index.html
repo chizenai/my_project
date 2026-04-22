@@ -10,6 +10,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <!-- Marked.js for Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- 自定义 Tailwind 配置 -->
     <script>
         tailwind.config = {
@@ -70,6 +74,277 @@
     </style>
     <!-- 基础样式 -->
     <style>
+        /* 滚动进度条 */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #000;
+            background: linear-gradient(90deg, #000 0%, #333 100%);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .dark #scroll-progress {
+            background: #fff;
+            background: linear-gradient(90deg, #fff 0%, #ccc 100%);
+        }
+        
+        /* 骨架屏动画 */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        .dark .skeleton {
+            background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+            background-size: 200% 100%;
+        }
+        
+        /* 按钮微交互 */
+        .btn-micro {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-micro::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-micro:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* 时间线样式 */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #fff;
+            z-index: 1;
+        }
+        
+        .dark .timeline-item::before {
+            background: #fff;
+            border-color: #111;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 25px;
+            width: 2px;
+            height: calc(100% - 25px);
+            background: #e0e0e0;
+        }
+        
+        .dark .timeline-item::after {
+            background: #333;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        /* 技能进度条 */
+        .skill-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .dark .skill-bar {
+            background: #333;
+        }
+        
+        .skill-bar-fill {
+            height: 100%;
+            background: #000;
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease;
+        }
+        
+        .dark .skill-bar-fill {
+            background: #fff;
+        }
+        
+        /* 博客卡片悬停效果 */
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 标签云 */
+        .tag {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover, .tag.active {
+            background: #000;
+            color: #fff;
+        }
+        
+        .dark .tag:hover, .dark .tag.active {
+            background: #fff;
+            color: #000;
+        }
+        
+        /* 评论区样式 */
+        .comment-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 0;
+        }
+        
+        .dark .comment-item {
+            border-bottom-color: #333;
+        }
+        
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* 博客内容 Markdown 样式 */
+        .blog-content h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .blog-content h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1.25rem 0 0.75rem;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 1rem 0 0.5rem;
+        }
+        
+        .blog-content p {
+            margin: 0.75rem 0;
+            line-height: 1.8;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .blog-content li {
+            margin: 0.25rem 0;
+        }
+        
+        .blog-content code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .dark .blog-content code {
+            background: #2a2a2a;
+        }
+        
+        .blog-content pre {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .dark .blog-content pre {
+            background: #2a2a2a;
+        }
+        
+        .blog-content pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        .blog-content blockquote {
+            border-left: 4px solid #e0e0e0;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .dark .blog-content blockquote {
+            border-left-color: #444;
+            color: #aaa;
+        }
+        
+        .blog-content a {
+            color: #000;
+            text-decoration: underline;
+        }
+        
+        .dark .blog-content a {
+            color: #fff;
+        }
+        
+        .blog-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .blog-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .blog-content th, .blog-content td {
+            border: 1px solid #e0e0e0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .dark .blog-content th, .dark .blog-content td {
+            border-color: #444;
+        }
+        
         /* 预加载层样式 */
         #preloader {
             position: fixed;
@@ -164,6 +439,9 @@
     </style>
 </head>
 <body class="bg-white text-black font-sans overflow-x-hidden transition-colors duration-300">
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    
     <!-- 预加载层 -->
     <div id="preloader">
         <div class="flex items-center justify-center w-full">
@@ -186,6 +464,9 @@
             <div class="hidden md:flex space-x-8">
                 <a href="#hero" class="nav-link text-black dark:text-white">首页</a>
                 <a href="#portfolio" class="nav-link text-black dark:text-white">作品集</a>
+                <a href="#blog" class="nav-link text-black dark:text-white">博客</a>
+                <a href="#timeline" class="nav-link text-black dark:text-white">经历</a>
+                <a href="#skills" class="nav-link text-black dark:text-white">技能</a>
                 <a href="#about" class="nav-link text-black dark:text-white">关于我</a>
                 <a href="#contact" class="nav-link text-black dark:text-white">联系方式</a>
             </div>
@@ -210,6 +491,9 @@
             <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
                 <a href="#hero" class="py-2 nav-link text-black dark:text-white">首页</a>
                 <a href="#portfolio" class="py-2 nav-link text-black dark:text-white">作品集</a>
+                <a href="#blog" class="py-2 nav-link text-black dark:text-white">博客</a>
+                <a href="#timeline" class="py-2 nav-link text-black dark:text-white">经历</a>
+                <a href="#skills" class="py-2 nav-link text-black dark:text-white">技能</a>
                 <a href="#about" class="py-2 nav-link text-black dark:text-white">关于我</a>
                 <a href="#contact" class="py-2 nav-link text-black dark:text-white">联系方式</a>
             </div>
@@ -326,6 +610,477 @@
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">落地页设计</h3>
                                 <p class="text-gray-dark dark:text-dark-text-muted font-light">产品发布的高转化落地页</p>
                                 <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">网站设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 博客区域 -->
+        <section id="blog" class="py-24 px-6 bg-white dark:bg-dark-bg">
+            <div class="container mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">博客</h2>
+                <p class="text-center text-lg font-light mb-12 animated-text text-gray-dark dark:text-dark-text-muted">分享设计思考、行业见解和技术文章</p>
+                
+                <!-- 分类和标签筛选 -->
+                <div class="mb-12 animated-text">
+                    <div class="flex flex-wrap justify-center gap-3 mb-6">
+                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted">分类：</span>
+                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light active" data-category="all">全部</button>
+                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="设计">设计</button>
+                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="技术">技术</button>
+                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="行业">行业</button>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted">标签：</span>
+                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light active" data-tag="all">全部</button>
+                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="UI/UX">UI/UX</button>
+                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="前端">前端</button>
+                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="设计系统">设计系统</button>
+                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="趋势">趋势</button>
+                    </div>
+                </div>
+                
+                <!-- 博客列表 -->
+                <div id="blog-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 博客卡片 1 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX,设计系统">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20ui%20ux%20design%20workflow%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">设计</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-15</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">现代UI/UX设计流程的最佳实践</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">深入探讨从用户研究到原型设计再到用户测试的完整设计流程，分享实用的工具和方法论...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#设计系统</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客卡片 2 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端,设计系统">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20development%20code%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">技术</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-10</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">使用Tailwind CSS构建可扩展的设计系统</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">如何利用Tailwind CSS的utility-first特性，配合自定义配置和插件，构建一套完整的企业级设计系统...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#前端</span>
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#设计系统</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客卡片 3 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=design%20trends%202026%20abstract%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">行业</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-05</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">2026年设计趋势预测与分析</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">从极简主义到动态排版，从微交互到AI辅助设计，深度解析即将影响设计界的十大趋势...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#趋势</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客卡片 4 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20experience%20research%20methodology%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">设计</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-28</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">用户研究方法论：从定性到定量</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">全面介绍用户访谈、可用性测试、问卷调查等研究方法，以及如何将研究结果转化为设计洞察...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客卡片 5 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20animation%20gsap%20code%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">技术</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-20</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">GSAP动画进阶技巧与性能优化</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">探索GSAP的高级特性，包括时间线管理、ScrollTrigger插件使用，以及如何确保动画性能不影响页面体验...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#前端</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客卡片 6 -->
+                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势,UI/UX">
+                        <div class="h-48 bg-gray-medium overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20design%20tools%20future%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">行业</span>
+                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-15</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">AI辅助设计：设计师的新伙伴</h3>
+                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">探讨AI工具如何改变设计工作流程，以及设计师如何利用AI提升效率而非被取代的实用策略...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#趋势</span>
+                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经历时间线区域 -->
+        <section id="timeline" class="py-24 px-6 bg-gray-light dark:bg-dark-bg">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">经历时间线</h2>
+                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted">工作经历、教育背景和项目里程碑</p>
+                
+                <div class="space-y-0">
+                    <!-- 时间线项 1 - 最新 -->
+                    <div class="timeline-item animated-text" data-expandable="true">
+                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">工作经历</span>
+                                    <h3 class="text-xl font-bold text-black dark:text-white">高级UI/UX设计师</h3>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">创意科技公司</p>
+                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2024年至今</p>
+                                </div>
+                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-content hidden pl-4 pb-4">
+                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold mb-3 text-black dark:text-white">主要职责</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 领导产品设计团队，负责核心产品的用户体验设计</li>
+                                    <li>• 建立并维护公司设计系统，统一品牌视觉语言</li>
+                                    <li>• 与产品经理、开发团队紧密协作，推动设计落地</li>
+                                    <li>• 开展用户研究和可用性测试，持续优化产品体验</li>
+                                </ul>
+                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">主要成就</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 主导产品改版，用户满意度提升35%</li>
+                                    <li>• 设计系统覆盖5个产品线，提升团队效率40%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间线项 2 -->
+                    <div class="timeline-item animated-text" data-expandable="true">
+                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">工作经历</span>
+                                    <h3 class="text-xl font-bold text-black dark:text-white">UI设计师</h3>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">数字设计工作室</p>
+                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2021年 - 2024年</p>
+                                </div>
+                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-content hidden pl-4 pb-4">
+                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold mb-3 text-black dark:text-white">主要职责</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 为多个客户项目提供UI设计服务</li>
+                                    <li>• 创建高保真原型和交互设计</li>
+                                    <li>• 参与客户沟通，理解需求并提供设计方案</li>
+                                </ul>
+                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">代表项目</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 某知名品牌官网改版设计</li>
+                                    <li>• 健康管理APP界面设计</li>
+                                    <li>• 金融数据仪表盘设计</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间线项 3 - 教育背景 -->
+                    <div class="timeline-item animated-text" data-expandable="true">
+                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">教育背景</span>
+                                    <h3 class="text-xl font-bold text-black dark:text-white">视觉传达设计 学士</h3>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">知名设计学院</p>
+                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2017年 - 2021年</p>
+                                </div>
+                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-content hidden pl-4 pb-4">
+                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold mb-3 text-black dark:text-white">主修课程</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 平面设计基础</li>
+                                    <li>• 交互设计原理</li>
+                                    <li>• 用户体验设计</li>
+                                    <li>• 品牌视觉识别</li>
+                                    <li>• 动态图形设计</li>
+                                </ul>
+                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">荣誉成就</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 优秀毕业生</li>
+                                    <li>• 毕业设计获学院年度最佳作品</li>
+                                    <li>• 多次获得奖学金</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间线项 4 - 项目里程碑 -->
+                    <div class="timeline-item animated-text" data-expandable="true">
+                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">项目里程碑</span>
+                                    <h3 class="text-xl font-bold text-black dark:text-white">首个商业项目上线</h3>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">自由职业项目</p>
+                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2020年</p>
+                                </div>
+                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-content hidden pl-4 pb-4">
+                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold mb-3 text-black dark:text-white">项目概述</h4>
+                                <p class="text-gray-dark dark:text-dark-text-muted font-light">为本地一家初创科技公司设计官网，这是我第一个独立完成的商业设计项目。</p>
+                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">项目收获</h4>
+                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                    <li>• 完整的客户沟通经验</li>
+                                    <li>• 从需求到上线的全流程理解</li>
+                                    <li>• 建立了商业设计的信心</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能可视化区域 -->
+        <section id="skills" class="py-24 px-6 bg-white dark:bg-dark-bg">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">技能专长</h2>
+                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted">以直观方式展示我的专业技能</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- 技能进度条 - 左侧 -->
+                    <div class="animated-text">
+                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white">技能熟练程度</h3>
+                        
+                        <!-- 设计类技能 -->
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">设计技能</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">UI/UX 设计</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">95%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="95"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">视觉设计</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">90%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="90"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">交互设计</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="88"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">品牌设计</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="85"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 开发类技能 -->
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">开发技能</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">HTML/CSS</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">92%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="92"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">JavaScript</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">80%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="80"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">React/Vue</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">75%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="75"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">Tailwind CSS</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="88"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 雷达图 - 右侧 -->
+                    <div class="animated-text">
+                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white">技能雷达图</h3>
+                        <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                            <canvas id="skillRadarChart" width="400" height="400"></canvas>
+                        </div>
+                        
+                        <!-- 工具技能 -->
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">工具掌握</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">Fig</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">Figma</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">Ps</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">Photoshop</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">Ai</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">Illustrator</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">Ae</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">After Effects</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">XD</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">Adobe XD</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                            <span class="text-xs font-bold text-black dark:text-white">VS</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-black dark:text-white">VS Code</p>
+                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -463,6 +1218,65 @@
                     <div class="mt-8">
                         <h4 class="text-xl font-bold mb-4 text-black dark:text-white">项目详情</h4>
                         <div id="modal-details" class="space-y-4 text-gray-dark dark:text-dark-text-muted font-light">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 博客详情模态框 -->
+    <div id="blog-modal" class="fixed inset-0 z-50 hidden">
+        <div id="blog-modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="relative min-h-screen flex items-start justify-center p-4 pt-20 overflow-y-auto">
+            <div id="blog-modal-content" class="relative bg-white dark:bg-dark-card rounded-lg shadow-xl max-w-4xl w-full mb-20">
+                <button id="blog-modal-close" class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black shadow-lg hover:scale-110 transition-all duration-300 z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div id="blog-modal-image" class="w-full h-64 md:h-80 bg-gray-medium overflow-hidden">
+                    <img src="" alt="博客封面" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="flex flex-wrap items-center gap-4 mb-4">
+                        <span id="blog-modal-category" class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted"></span>
+                        <span id="blog-modal-date" class="text-sm text-gray-dark dark:text-dark-text-muted"></span>
+                    </div>
+                    <h3 id="blog-modal-title" class="text-2xl md:text-3xl font-bold mb-4 text-black dark:text-white"></h3>
+                    <div id="blog-modal-tags" class="flex flex-wrap gap-2 mb-6">
+                    </div>
+                    <div id="blog-modal-content-body" class="blog-content text-gray-dark dark:text-dark-text-muted font-light">
+                    </div>
+                    
+                    <!-- 评论区 -->
+                    <div class="mt-12 pt-8 border-t border-gray-light dark:border-dark-border">
+                        <h4 class="text-xl font-bold mb-6 text-black dark:text-white">评论 (<span id="comment-count">0</span>)</h4>
+                        
+                        <!-- 评论表单 -->
+                        <form id="comment-form" class="mb-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="comment-name" class="block text-sm font-medium mb-2 text-black dark:text-white">昵称</label>
+                                    <input type="text" id="comment-name" name="name" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300" required>
+                                </div>
+                                <div>
+                                    <label for="comment-email" class="block text-sm font-medium mb-2 text-black dark:text-white">邮箱</label>
+                                    <input type="email" id="comment-email" name="email" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="comment-content" class="block text-sm font-medium mb-2 text-black dark:text-white">评论内容</label>
+                                <textarea id="comment-content" name="content" rows="4" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-micro px-6 py-3 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-dark dark:hover:bg-gray-medium transition-colors duration-300">
+                                发表评论
+                            </button>
+                        </form>
+                        
+                        <!-- 评论列表 -->
+                        <div id="comments-list">
+                            <p class="text-center text-gray-dark dark:text-dark-text-muted py-8">暂无评论，来发表第一条评论吧！</p>
                         </div>
                     </div>
                 </div>
@@ -998,6 +1812,1778 @@
                         scrollTo: { y: 0 },
                         ease: "power3.inOut"
                     });
+                });
+
+                // ========== 滚动进度条 ==========
+                const scrollProgress = document.getElementById('scroll-progress');
+                window.addEventListener('scroll', function() {
+                    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / height) * 100;
+                    scrollProgress.style.width = scrolled + '%';
+                });
+
+                // ========== 博客数据 ==========
+                const blogPostsData = {
+                    '现代UI/UX设计流程的最佳实践': {
+                        category: '设计',
+                        date: '2026-04-15',
+                        tags: ['UI/UX', '设计系统'],
+                        content: `
+# 现代UI/UX设计流程的最佳实践
+
+在当今快速发展的数字时代，优秀的用户体验设计不仅仅是美观，更是产品成功的关键因素。本文将深入探讨现代UI/UX设计的完整流程。
+
+## 一、用户研究阶段
+
+### 1.1 明确目标用户
+在开始任何设计之前，我们需要明确产品的目标用户群体。这包括：
+- **用户画像**：创建详细的用户角色
+- **用户旅程地图**：理解用户与产品的互动流程
+- **痛点分析**：识别用户在现有解决方案中遇到的问题
+
+### 1.2 数据收集方法
+\`\`\`javascript
+// 用户研究数据收集示例
+const userResearch = {
+    interviews: conductUserInterviews(10),
+    surveys: distributeSurveys(100),
+    analytics: analyzeExistingData()
+};
+\`\`\`
+
+## 二、定义与规划阶段
+
+> "好的设计始于清晰的问题定义。" —— 某位不知名的设计师
+
+### 2.1 创建问题陈述
+基于用户研究，我们需要将模糊的需求转化为具体的问题陈述：
+
+| 阶段 | 产出物 | 目的 |
+|------|--------|------|
+| 研究 | 用户画像 | 理解目标用户 |
+| 定义 | 问题陈述 | 明确设计目标 |
+| 构思 | 概念草图 | 探索解决方案 |
+| 原型 | 高保真原型 | 验证设计方案 |
+
+### 2.2 设定设计原则
+每个项目都应该有明确的设计原则来指导决策：
+1. **简洁优先**：移除不必要的元素
+2. **一致性**：保持视觉和交互的统一
+3. **可访问性**：确保所有用户都能使用
+4. **反馈及时**：用户操作应有明确响应
+
+## 三、设计与原型阶段
+
+### 3.1 从线框图到高保真
+设计通常从低保真线框图开始，逐步完善：
+
+1. **快速草图**：用纸笔快速探索多个方案
+2. **线框图**：使用工具创建结构化布局
+3. **视觉设计**：添加颜色、字体、图标
+4. **交互原型**：添加动画和交互效果
+
+### 3.2 设计系统的建立
+现代设计越来越依赖设计系统来确保一致性：
+- **组件库**：可复用的UI元素
+- **设计令牌**：颜色、字体、间距等变量
+- **文档**：使用指南和最佳实践
+
+## 四、测试与迭代
+
+### 4.1 可用性测试
+> "用户测试不是奢侈品，而是必需品。"
+
+通过观察真实用户使用产品，我们可以发现：
+- 哪些流程让用户困惑
+- 哪些按钮用户找不到
+- 哪些信息用户不理解
+
+### 4.2 迭代优化
+设计不是一蹴而就的：
+1. 测试发现问题
+2. 分析根本原因
+3. 设计改进方案
+4. 再次测试验证
+
+## 总结
+
+现代UI/UX设计是一个持续迭代的过程，从用户研究开始，经过定义、设计、测试，不断循环优化。关键在于：
+
+- **以用户为中心**：所有决策都要基于用户需求
+- **数据驱动**：用数据验证假设而非凭感觉
+- **快速迭代**：小步快跑，持续改进
+- **团队协作**：设计师、产品、开发紧密配合
+
+希望这篇文章能帮助你建立更系统化的设计思维！
+`
+                    },
+                    '使用Tailwind CSS构建可扩展的设计系统': {
+                        category: '技术',
+                        date: '2026-04-10',
+                        tags: ['前端', '设计系统'],
+                        content: `
+# 使用Tailwind CSS构建可扩展的设计系统
+
+Tailwind CSS 是一个功能类优先的 CSS 框架，它让我们能够快速构建自定义设计，而无需编写传统的 CSS。本文将介绍如何利用 Tailwind 构建企业级设计系统。
+
+## 为什么选择 Tailwind CSS？
+
+### 1. 开发速度
+传统 CSS 需要不断在 HTML 和 CSS 文件之间切换，而 Tailwind 让你可以直接在 HTML 中应用样式：
+
+\`\`\`html
+<!-- 传统方式 -->
+<div class="card">
+  <h2 class="card-title">标题</h2>
+</div>
+
+/* CSS */
+.card { padding: 1.5rem; border-radius: 0.5rem; }
+.card-title { font-size: 1.25rem; font-weight: 600; }
+
+<!-- Tailwind 方式 -->
+<div class="p-6 rounded-lg">
+  <h2 class="text-xl font-semibold">标题</h2>
+</div>
+\`\`\`
+
+### 2. 一致性
+Tailwind 提供了一套预定义的设计令牌（颜色、间距、字体大小等），确保整个项目的视觉一致性。
+
+### 3. 文件体积小
+通过 PurgeCSS，Tailwind 会在构建时移除未使用的样式，最终生成的 CSS 文件通常非常小。
+
+## 构建设计系统
+
+### 1. 自定义配置
+通过 \`tailwind.config.js\` 你可以完全自定义设计令牌：
+
+\`\`\`javascript
+// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1a1a1a',
+        secondary: '#666666',
+        accent: '#0066cc',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      spacing: {
+        '128': '32rem',
+      }
+    }
+  }
+}
+\`\`\`
+
+### 2. 组件抽象
+虽然 Tailwind 鼓励使用功能类，但对于常用组件，我们可以使用 @apply 进行抽象：
+
+\`\`\`css
+/* components.css */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+  
+  .btn-primary {
+    @apply bg-black text-white hover:bg-gray-800;
+  }
+  
+  .btn-secondary {
+    @apply border border-gray-300 hover:bg-gray-50;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200;
+  }
+}
+\`\`\`
+
+### 3. 响应式设计
+Tailwind 的响应式前缀让响应式设计变得简单：
+
+\`\`\`html
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <!-- 卡片内容 -->
+</div>
+\`\`\`
+
+| 断点 | 宽度 | 设备 |
+|------|------|------|
+| sm | 640px | 手机横屏 |
+| md | 768px | 平板 |
+| lg | 1024px | 笔记本 |
+| xl | 1280px | 桌面 |
+| 2xl | 1536px | 大屏 |
+
+## 最佳实践
+
+### 1. 保持语义化
+虽然使用了功能类，但仍要确保 HTML 语义正确：
+
+\`\`\`html
+<!-- 好的做法 -->
+<article class="card">
+  <header class="p-4 border-b">
+    <h2 class="text-xl font-bold">文章标题</h2>
+  </header>
+  <main class="p-4">
+    <p>文章内容...</p>
+  </main>
+</article>
+\`\`\`
+
+### 2. 合理使用 @apply
+- **过度使用**：为每个元素创建类，失去 Tailwind 的优势
+- **合理使用**：为真正复用的组件创建抽象
+
+### 3. 与框架集成
+Tailwind 可以完美配合 React、Vue 等框架：
+
+\`\`\`jsx
+// React 组件
+function Button({ children, variant = 'primary' }) {
+  const baseClasses = 'px-4 py-2 rounded-lg font-medium';
+  const variants = {
+    primary: 'bg-black text-white hover:bg-gray-800',
+    secondary: 'border border-gray-300 hover:bg-gray-50',
+    danger: 'bg-red-500 text-white hover:bg-red-600'
+  };
+  
+  return (
+    <button className={\`\${baseClasses} \${variants[variant]}\`}>
+      {children}
+    </button>
+  );
+}
+\`\`\`
+
+## 总结
+
+Tailwind CSS 不是银弹，但它是构建现代 Web 应用的强大工具。关键在于：
+
+1. **理解设计令牌**：Tailwind 的核心是一套可定制的设计系统
+2. **平衡抽象与灵活**：知道何时使用功能类，何时创建组件
+3. **利用生态系统**：Tailwind UI、Headless UI 等可以大幅提升效率
+
+希望这篇文章能帮助你更好地使用 Tailwind CSS 构建设计系统！
+`
+                    },
+                    '2026年设计趋势预测与分析': {
+                        category: '行业',
+                        date: '2026-04-05',
+                        tags: ['趋势'],
+                        content: `
+# 2026年设计趋势预测与分析
+
+设计趋势总是在不断演变，反映着技术进步、社会变革和用户期望的变化。让我们一起看看 2026 年可能主导设计界的十大趋势。
+
+## 一、极简主义 2.0
+
+极简主义并没有消失，而是在进化。新的极简主义更加注重：
+
+### 1.1 有意图的留白
+不再是为了留白而留白，而是通过留白来引导用户注意力：
+
+> "留白不是空白，而是设计的重要组成部分。"
+
+### 1.2 微妙的层次感
+通过微妙的阴影、渐变和动效创造深度，而不是依赖厚重的装饰。
+
+## 二、AI 辅助设计
+
+### 2.1 设计师与 AI 的协作
+AI 不会取代设计师，但会改变设计师的工作方式：
+
+| AI 能力 | 设计师角色 |
+|---------|------------|
+| 生成多个方案 | 选择、评估、优化 |
+| 自动化重复性任务 | 专注创造性工作 |
+| 数据分析 | 洞察、策略制定 |
+
+### 2.2 设计工具的 AI 化
+现代设计工具正在集成 AI 能力：
+- **Figma AI**：自动布局建议
+- **Adobe Firefly**：文本生成图像
+- **Midjourney**：概念可视化
+
+\`\`\`javascript
+// AI 辅助设计工作流示例
+const designWorkflow = {
+    brainstorm: "使用 AI 生成 10 个概念方向",
+    select: "设计师评估并选择最佳方向",
+    refine: "AI 生成变体，设计师微调",
+    validate: "用户测试验证设计方案"
+};
+\`\`\`
+
+## 三、动态排版
+
+### 3.1 字体的生命力
+排版不再是静态的，而是可以：
+- **响应式变化**：根据屏幕尺寸和上下文调整
+- **微动画**：悬停、滚动时的微妙变化
+- **状态变化**：反映交互状态的字体变化
+
+### 3.2 可变字体的普及
+可变字体让设计师能够在单个文件中访问无限的字重、字宽和样式变体。
+
+## 四、微交互的精细化
+
+### 4.1 每一个细节都重要
+用户越来越注重体验的质感：
+- **按钮状态**：悬停、点击、禁用的微妙反馈
+- **加载状态**：有意义的加载动画而非简单的转圈
+- **成功/失败**：清晰的反馈但不打扰用户
+
+### 4.2 情感化设计
+通过微交互传递情感：
+- **愉悦的惊喜**：完成任务时的小庆祝动画
+- **同理心**：出错时友好的帮助信息
+- **个性**：让产品有自己的"性格"
+
+## 五、深色模式成为标配
+
+### 5.1 不仅仅是外观
+深色模式不再是可选功能，而是用户的基本期望：
+- **护眼**：减少眼睛疲劳
+- **省电**：OLED 屏幕上更节能
+- **偏好**：越来越多用户默认使用深色模式
+
+### 5.2 设计挑战
+深色模式设计需要注意：
+- **对比度**：确保在深色背景上的可读性
+- **阴影**：在深色模式下阴影效果不同
+- **品牌色**：品牌颜色在深色背景上的表现
+
+## 六、3D 和沉浸式元素
+
+### 6.1 WebGL 和 Three.js 的普及
+浏览器 3D 技术越来越成熟：
+- **产品展示**：3D 模型让用户从多个角度查看产品
+- **品牌体验**：沉浸式的品牌故事讲述
+- **游戏化**：增加用户参与度
+
+### 6.2 性能平衡
+虽然 3D 很吸引人，但要注意：
+- **渐进增强**：为不支持的设备提供替代方案
+- **性能优化**：压缩模型、使用 LOD 技术
+- **电池消耗**：移动端要特别注意
+
+## 七、无障碍设计（A11y）
+
+### 7.1 法律和道德要求
+无障碍设计不再是"好有"而是"必须有"：
+- **法律合规**：许多国家有法律要求
+- **用户基数**：全球超过 10 亿人有某种形式的障碍
+- **商业利益**：更好的可访问性 = 更大的市场
+
+### 7.2 关键原则
+\`\`\`html
+<!-- 良好的无障碍实践 -->
+<button 
+  aria-label="关闭菜单"
+  aria-expanded="false"
+  class="focus:outline-none focus:ring-2 focus:ring-black"
+>
+  <svg aria-hidden="true" focusable="false">...</svg>
+</button>
+\`\`\`
+
+## 八、设计系统的成熟化
+
+### 8.1 从组件库到设计系统
+设计系统越来越复杂和完善：
+- **文档优先**：优秀的文档是 adoption 的关键
+- **多平台支持**：Web、iOS、Android 统一的设计语言
+- **治理模式**：清晰的贡献和决策流程
+
+### 8.2 Token 驱动
+设计令牌（Design Tokens）成为设计系统的核心：
+- **单一数据源**：一次修改，多处生效
+- **跨平台同步**：确保各平台一致性
+- **主题支持**：轻松切换品牌或深色模式
+
+## 九、可持续设计
+
+### 9.1 数字可持续性
+设计决策影响环境：
+- **数据传输**：优化图片和资源
+- **能源效率**：深色模式、减少动画
+- **电子垃圾**：设计易于维护和升级的产品
+
+### 9.2 透明和道德
+用户越来越关心：
+- **数据隐私**：清晰的隐私政策和控制
+- **算法透明**：让用户理解推荐逻辑
+- **包容性**：设计不应该强化偏见
+
+## 十、远程协作设计
+
+### 10.1 分布式团队成为常态
+远程工作改变了设计协作：
+- **异步协作**：Figma、Miro 等实时协作工具
+- **设计评审**：在线评审工具和流程
+- **知识共享**：完善的文档和视频录制
+
+### 10.2 新的工作方式
+\`\`\`javascript
+// 远程设计协作流程
+const remoteWorkflow = {
+    discovery: "异步用户研究分享",
+    brainstorm: "Miro 线上工作坊",
+    design: "Figma 实时协作",
+    review: "Figma Comments + 录制视频",
+    handoff: "详细的设计规范文档"
+};
+\`\`\`
+
+## 总结
+
+2026 年的设计趋势可以归纳为几个核心主题：
+
+1. **技术融合**：AI、3D、WebGL 等技术深入设计流程
+2. **用户至上**：无障碍、情感化、可持续性成为核心考量
+3. **效率优先**：设计系统、AI 辅助、远程协作工具提升效率
+4. **体验细化**：微交互、动态排版、深色模式等细节打磨
+
+作为设计师，重要的不是追逐每一个趋势，而是理解趋势背后的用户需求和技术驱动力，做出真正适合产品和用户的设计决策。
+`
+                    },
+                    '用户研究方法论：从定性到定量': {
+                        category: '设计',
+                        date: '2026-03-28',
+                        tags: ['UI/UX'],
+                        content: `
+# 用户研究方法论：从定性到定量
+
+用户研究是设计的基石。没有深入的用户理解，再好的设计也可能是空中楼阁。本文将系统介绍各种用户研究方法及其应用场景。
+
+## 一、为什么要做用户研究？
+
+### 1.1 避免主观假设
+> "我不是用户" —— 每个设计师都应该时刻提醒自己
+
+常见的陷阱：
+- **我认为用户需要**：基于个人经验的假设
+- **竞争对手这样做**：盲目模仿
+- **老板说**：自上而下的决策
+
+### 1.2 研究的价值
+| 阶段 | 研究目的 | 产出 |
+|------|---------|------|
+| 发现 | 理解用户和问题 | 用户画像、旅程地图 |
+| 定义 | 明确设计方向 | 问题陈述、机会点 |
+| 开发 | 验证设计假设 | 可用性报告、迭代建议 |
+| 上线 | 评估产品表现 | 满意度数据、改进方向 |
+
+## 二、定性研究方法
+
+定性研究帮助我们理解"为什么"，深入探索用户的动机、感受和痛点。
+
+### 2.1 用户访谈
+
+#### 适用场景
+- 探索性研究，理解用户背景
+- 深入了解用户的决策过程
+- 发现未被满足的需求
+
+#### 最佳实践
+\`\`\`javascript
+// 用户访谈准备清单
+const interviewPrep = {
+    objectives: [
+        "了解用户如何管理日常任务",
+        "发现当前解决方案的痛点",
+        "探索用户对新功能的期望"
+    ],
+    guide: [
+        "开场：建立 rapport",
+        "背景：了解用户角色",
+        "行为：具体场景的使用",
+        "痛点：遇到的问题",
+        "期望：理想的解决方案"
+    ],
+    participants: "8-12 人（饱和点）"
+};
+\`\`\`
+
+#### 访谈技巧
+1. **开放式问题**：用"如何"、"什么"、"为什么"而非"是否"
+2. **追问**："你说的...具体是指什么？"
+3. **沉默是金**：给用户时间思考，不要急于填补空白
+4. **五问法**：连续问 5 个"为什么"找到根本原因
+
+### 2.2 情境观察（Contextual Inquiry）
+
+#### 核心原则
+> "观察用户在真实环境中的行为，而非听他们说自己会怎么做"
+
+#### 实施步骤
+1. **进入场景**：到用户的工作或生活环境中
+2. **建立关系**：解释研究目的，建立信任
+3. **观察与记录**：详细记录用户的行为、环境、工具
+4. **适时提问**：在自然的时机询问用户的思考过程
+5. **共同解释**：与用户一起回顾，确认理解
+
+### 2.3 焦点小组
+
+#### 适用场景
+- 探索态度、感受和动机
+- 收集多样化的观点
+- 发现群体动态和社会影响
+
+#### 注意事项
+- **参与者筛选**：确保组内有一定的同质性
+- **主持人技巧**：保持中立，引导每个人发言
+- **人数控制**：6-8 人最佳，太多难以管理
+- **不要依赖**：焦点小组是探索性的，不是验证性的
+
+### 2.4 卡片分类
+
+#### 用途
+- 理解用户对信息的心理模型
+- 设计或优化信息架构
+- 命名和标签验证
+
+#### 类型
+| 类型 | 特点 | 适用场景 |
+|------|------|----------|
+| 开放式 | 用户自己创建分类 | 探索性研究 |
+| 封闭式 | 用户将卡片放入预设分类 | 验证现有架构 |
+| 混合式 | 先开放后封闭 | 综合优势 |
+
+## 三、定量研究方法
+
+定量研究帮助我们回答"有多少"，用数据支撑决策。
+
+### 3.1 问卷调查
+
+#### 设计原则
+\`\`\`javascript
+// 好的问卷设计
+const goodSurvey = {
+    length: "10-15 分钟完成",
+    questions: [
+        {
+            type: "筛选",
+            purpose: "确保受访者是目标用户"
+        },
+        {
+            type: "行为",
+            purpose: "了解实际使用情况"
+        },
+        {
+            type: "态度",
+            purpose: "了解满意度和偏好"
+        },
+        {
+            type: "人口统计",
+            purpose: "用户细分分析"
+        }
+    ],
+    scales: [
+        "Likert 量表：非常同意 - 非常不同意",
+        "语义差异：简单的 - 复杂的",
+        "Net Promoter Score：推荐意愿"
+    ]
+};
+\`\`\`
+
+#### 常见错误
+- **引导性问题**："你同意这个设计很棒吗？"
+- **双重问题**："这个功能有用吗且易用吗？"
+- **技术术语**：使用用户理解的语言
+- **选项不全**：提供"其他"或"不知道"选项
+
+### 3.2 A/B 测试
+
+#### 核心概念
+> "同一时间，向相似用户展示两个版本，哪个更好？"
+
+#### 实施流程
+1. **提出假设**："如果我们改变 X，用户会更可能 Y"
+2. **确定指标**：转化率、点击率、停留时间等
+3. **样本量计算**：确保统计显著性
+4. **运行测试**：同时运行，避免时间偏差
+5. **分析结果**：统计检验，判断差异是否显著
+
+#### 最佳实践
+- **一次只测试一个变量**：否则不知道是什么导致了差异
+- **足够的样本量**：小样本可能产生误导
+- **足够的时间**：让测试覆盖完整的用户周期
+- **不要过早下结论**：等待数据成熟
+
+### 3.3 数据分析
+
+#### 关键指标
+| 指标类型 | 示例 | 用途 |
+|---------|------|------|
+| 获客 | DAU、MAU | 用户规模 |
+| 活跃 | 会话数、停留时间 | 用户参与度 |
+| 转化 | 注册率、购买率 | 商业目标 |
+| 留存 | 7日留存、30日留存 | 产品粘性 |
+| 满意度 | NPS、CSAT | 用户感受 |
+
+#### 分析框架
+\`\`\`javascript
+// 漏斗分析示例
+const funnel = {
+    name: "注册转化漏斗",
+    steps: [
+        { name: "访问首页", users: 10000, conversion: "100%" },
+        { name: "点击注册", users: 2000, conversion: "20%" },
+        { name: "填写表单", users: 1500, conversion: "75%" },
+        { name: "验证邮箱", users: 1000, conversion: "67%" },
+        { name: "完成注册", users: 800, conversion: "80%" }
+    ],
+    insights: [
+        "首页到注册按钮的转化率低，考虑优化 CTA",
+        "邮箱验证步骤流失较多，考虑简化流程"
+    ]
+};
+\`\`\`
+
+## 四、混合方法
+
+最好的研究通常是定性和定量的结合。
+
+### 4.1 顺序混合
+
+#### 定性先行，定量验证
+1. **探索性研究**：用访谈、观察发现问题
+2. **形成假设**：基于定性发现形成可验证的假设
+3. **定量验证**：用问卷、A/B 测试验证假设
+4. **深入理解**：如果定量发现异常，再用定性探究原因
+
+### 4.2 并行混合
+
+#### 同时收集两种数据
+- **三角验证**：用不同方法验证同一结论
+- **互补**：定性解释定量数据背后的原因
+
+## 五、研究伦理
+
+### 5.1 知情同意
+- **明确告知**：研究目的、数据用途、时间投入
+- **自愿参与**：随时可以退出，不受惩罚
+- **匿名保密**：保护参与者隐私
+
+### 5.2 无伤害原则
+- **避免压力**：不要让参与者感到不舒服
+- **诚实透明**：不要欺骗参与者（除非必要且有伦理审查）
+- **利益平衡**：研究收益应大于对参与者的潜在伤害
+
+## 总结
+
+用户研究不是一次性活动，而是持续的过程：
+
+1. **选择合适的方法**：根据研究目的选择定性或定量方法
+2. **混合使用**：结合多种方法获得更全面的理解
+3. **持续进行**：产品迭代中持续收集用户反馈
+4. **伦理先行**：始终尊重参与者的权益
+
+记住，最好的研究方法是"有目的的研究"——清楚地知道你想要回答什么问题，然后选择最适合的方法来回答这些问题。
+`
+                    },
+                    'GSAP动画进阶技巧与性能优化': {
+                        category: '技术',
+                        date: '2026-03-20',
+                        tags: ['前端'],
+                        content: `
+# GSAP动画进阶技巧与性能优化
+
+GSAP (GreenSock Animation Platform) 是业界最强大的 JavaScript 动画库之一。本文将深入探讨 GSAP 的高级特性和性能优化技巧。
+
+## 一、为什么选择 GSAP？
+
+### 1.1 性能优势
+| 特性 | 说明 |
+|------|------|
+| 速度 | 比 CSS 动画更快，尤其是在复杂场景 |
+| 兼容性 | 完美支持各种浏览器，包括旧版 IE |
+| 控制 | 暂停、反向、加速、减速，完全掌控 |
+| 顺序 | Timeline 精确控制动画序列 |
+
+### 1.2 基本回顾
+\`\`\`javascript
+// 基础动画
+gsap.to('.element', {
+    x: 100,
+    duration: 1,
+    ease: 'power2.out'
+});
+
+// 时间线
+const tl = gsap.timeline();
+tl.to('.box1', { x: 100 })
+  .to('.box2', { y: 50 }, '-=0.5') // 重叠开始
+  .to('.box3', { opacity: 0 });
+\`\`\`
+
+## 二、高级 Timeline 技巧
+
+### 2.1 嵌套 Timeline
+\`\`\`javascript
+// 创建可复用的动画模块
+function createHeroAnimation() {
+    const tl = gsap.timeline();
+    tl.from('.hero-title', { y: 50, opacity: 0 })
+      .from('.hero-subtitle', { y: 30, opacity: 0 }, '-=0.3')
+      .from('.hero-cta', { y: 20, opacity: 0 }, '-=0.3');
+    return tl;
+}
+
+function createCardAnimation() {
+    const tl = gsap.timeline();
+    tl.from('.card', { 
+        y: 50, 
+        opacity: 0, 
+        stagger: 0.1,
+        duration: 0.6
+    });
+    return tl;
+}
+
+// 主时间线
+const master = gsap.timeline();
+master.add(createHeroAnimation())
+      .add(createCardAnimation(), '-=0.5');
+\`\`\`
+
+### 2.2 时间线控制
+\`\`\`javascript
+const tl = gsap.timeline({ paused: true });
+
+// 播放控制
+tl.play();
+tl.pause();
+tl.reverse();
+tl.restart();
+
+// 时间控制
+tl.progress(0.5); // 播放到 50%
+tl.time(2);      // 跳转到第 2 秒
+tl.seek('label'); // 跳转到标签位置
+
+// 速度控制
+tl.timeScale(2);   // 2 倍速
+tl.timeScale(0.5); // 0.5 倍速
+
+// 添加标签
+tl.add('scene1')
+  .to('.elem', { x: 100 })
+  .add('scene2')
+  .to('.elem', { y: 100 });
+\`\`\`
+
+### 2.3 动态时间线
+\`\`\`javascript
+// 根据条件构建时间线
+function buildAnimation(options) {
+    const tl = gsap.timeline();
+    
+    if (options.includeIntro) {
+        tl.from('.intro', { opacity: 0, duration: 0.5 });
+    }
+    
+    tl.to('.main', { x: 0, duration: 1 });
+    
+    if (options.includeOutro) {
+        tl.to('.outro', { opacity: 1, duration: 0.5 });
+    }
+    
+    return tl;
+}
+\`\`\`
+
+## 三、ScrollTrigger 深度应用
+
+### 3.1 基础配置
+\`\`\`javascript
+gsap.registerPlugin(ScrollTrigger);
+
+// 基础滚动触发
+gsap.to('.element', {
+    x: 100,
+    scrollTrigger: {
+        trigger: '.element',
+        start: 'top 80%',    // 元素顶部到达视口 80% 时
+        end: 'bottom 20%',   // 元素底部到达视口 20% 时
+        toggleActions: 'play none none none',
+        markers: true // 开发时显示标记
+    }
+});
+
+// 基于滚动进度的动画
+gsap.to('.progress-bar', {
+    width: '100%',
+    scrollTrigger: {
+        trigger: '.section',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true // 滚动时实时更新
+    }
+});
+\`\`\`
+
+### 3.2 高级场景
+\`\`\`javascript
+// 钉住元素
+ScrollTrigger.create({
+    trigger: '.pin-section',
+    start: 'top top',
+    end: '+=1000',
+    pin: true,
+    pinSpacing: true
+});
+
+// 滚动方向检测
+ScrollTrigger.create({
+    trigger: '.navbar',
+    onUpdate: (self) => {
+        if (self.direction === -1) {
+            // 向上滚动
+            gsap.to('.navbar', { y: 0, duration: 0.3 });
+        } else {
+            // 向下滚动
+            gsap.to('.navbar', { y: -100, duration: 0.3 });
+        }
+    }
+});
+
+// 视差效果
+gsap.to('.parallax-bg', {
+    yPercent: 30,
+    ease: 'none',
+    scrollTrigger: {
+        trigger: '.section',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+    }
+});
+\`\`\`
+
+### 3.3 批量创建 ScrollTrigger
+\`\`\`javascript
+// 为多个元素创建滚动动画
+document.querySelectorAll('.reveal').forEach((elem, i) => {
+    gsap.from(elem, {
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        scrollTrigger: {
+            trigger: elem,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+        },
+        delay: i * 0.1
+    });
+});
+\`\`\`
+
+## 四、性能优化策略
+
+### 4.1 使用正确的属性
+
+#### 推荐：使用 transform 和 opacity
+\`\`\`javascript
+// ✅ 高性能
+gsap.to('.element', {
+    x: 100,        // 触发合成器线程
+    y: 50,
+    scale: 1.2,
+    rotate: 45,
+    opacity: 0.5   // 通常也很高效
+});
+
+// ❌ 低性能
+gsap.to('.element', {
+    left: '100px', // 触发布局
+    top: '50px',
+    width: '200px',
+    marginLeft: '50px'
+});
+\`\`\`
+
+#### 为什么？
+| 属性 | 影响的阶段 | 性能 |
+|------|-----------|------|
+| transform | 合成 | ⭐⭐⭐ 最好 |
+| opacity | 合成 | ⭐⭐ 好 |
+| width/height | 布局 + 绘制 | ⭐ 差 |
+| left/top | 布局 + 绘制 | ⭐ 差 |
+| color | 绘制 | ⭐⭐ 中等 |
+
+### 4.2 使用 will-change
+\`\`\`javascript
+// 告诉浏览器即将动画的属性
+gsap.set('.element', { willChange: 'transform, opacity' });
+
+// 动画完成后清除
+gsap.to('.element', {
+    x: 100,
+    duration: 1,
+    onComplete: () => {
+        gsap.set('.element', { willChange: 'auto' });
+    }
+});
+\`\`\`
+
+### 4.3 硬件加速
+\`\`\`javascript
+// 强制提升到合成层（谨慎使用）
+gsap.set('.element', { z: 0.1 });
+
+// 或者使用 CSS
+// .element { transform: translateZ(0); }
+\`\`\`
+
+> **注意**：过度使用硬件加速会导致内存问题，特别是在移动设备上。只在真正需要时使用。
+
+### 4.4 批量动画优化
+\`\`\`javascript
+// 使用 stagger 而不是循环
+gsap.from('.items', {
+    opacity: 0,
+    y: 50,
+    duration: 0.6,
+    stagger: 0.1  // GSAP 内部优化
+});
+
+// 而不是这样（可能导致性能问题）
+// document.querySelectorAll('.items').forEach((item, i) => {
+//     gsap.from(item, { opacity: 0, y: 50, delay: i * 0.1 });
+// });
+\`\`\`
+
+### 4.5 滚动动画优化
+\`\`\`javascript
+// 使用 ScrollTrigger 的 batch 功能
+ScrollTrigger.batch('.animate-on-scroll', {
+    interval: 0.1, // 0.1 秒内的元素一起处理
+    batchMax: 4,   // 每批最多 4 个
+    onEnter: (elements) => {
+        gsap.to(elements, {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1
+        });
+    }
+});
+
+// 避免在滚动回调中做重操作
+ScrollTrigger.create({
+    onUpdate: (self) => {
+        // ✅ 简单操作
+        console.log(self.progress);
+        
+        // ❌ 重操作（会导致卡顿）
+        // document.querySelectorAll('*').forEach(...)
+    }
+});
+\`\`\`
+
+### 4.6 移动端优化
+\`\`\`javascript
+// 检测设备性能
+const isLowEnd = navigator.hardwareConcurrency <= 2 
+               || navigator.deviceMemory <= 2;
+
+// 根据性能调整动画
+if (isLowEnd) {
+    // 简化动画
+    gsap.to('.element', { opacity: 0, duration: 0.3 });
+} else {
+    // 完整动画
+    gsap.to('.element', { 
+        x: 100, 
+        opacity: 0, 
+        duration: 1,
+        ease: 'power3.out'
+    });
+}
+
+// 减少或禁用移动端动画
+if (window.innerWidth < 768) {
+    gsap.globalTimeline.timeScale(0.5); // 减速
+    // 或者完全禁用某些动画
+}
+\`\`\`
+
+### 4.7 内存管理
+\`\`\`javascript
+// 清除不再需要的动画和 ScrollTrigger
+const tl = gsap.timeline();
+const st = ScrollTrigger.create({...});
+
+// 当不需要时
+tl.kill();
+st.kill();
+
+// 或者批量清除
+ScrollTrigger.getAll().forEach(st => st.kill());
+
+// 使用 ScrollTrigger 的刷新机制
+ScrollTrigger.refresh(); // 在 DOM 变化后调用
+\`\`\`
+
+## 五、高级技巧
+
+### 5.1 自定义缓动
+\`\`\`javascript
+// 创建自定义缓动
+gsap.registerEase('myEase', (progress) => {
+    return progress * progress; // 二次方缓动
+});
+
+// 使用自定义缓动
+gsap.to('.element', { x: 100, ease: 'myEase' });
+
+// 可视化缓动曲线（开发时）
+// console.log(CustomEase.getSVG('power2.inOut'));
+\`\`\`
+
+### 5.2 运动路径
+\`\`\`javascript
+gsap.registerPlugin(MotionPathPlugin);
+
+// 沿路径运动
+gsap.to('.rocket', {
+    motionPath: {
+        path: '#flight-path',
+        align: '#flight-path',
+        alignOrigin: [0.5, 0.5],
+        autoRotate: true
+    },
+    duration: 3,
+    ease: 'power1.inOut'
+});
+\`\`\`
+
+### 5.3 文本动画
+\`\`\`javascript
+gsap.registerPlugin(SplitText);
+
+// 拆分文本
+const split = new SplitText('.text', { 
+    type: 'chars,words,lines' 
+});
+
+// 逐字动画
+gsap.from(split.chars, {
+    opacity: 0,
+    y: 50,
+    rotationX: -90,
+    duration: 0.8,
+    stagger: 0.05,
+    ease: 'back.out(1.7)'
+});
+\`\`\`
+
+## 六、调试和性能分析
+
+### 6.1 GSAP 调试工具
+\`\`\`javascript
+// 启用调试模式
+gsap.defaults({ overwrite: 'auto' });
+
+// 检查动画状态
+console.log(gsap.isTweening('.element'));
+console.log(gsap.getProperty('.element', 'x'));
+
+// 获取所有动画
+console.log(gsap.globalTimeline.getChildren());
+\`\`\`
+
+### 6.2 浏览器性能工具
+1. **Performance 面板**：录制并分析动画帧率
+2. **Rendering 面板**：
+   - Paint flashing：查看重绘区域
+   - Layer borders：查看合成层
+3. **Memory 面板**：检测内存泄漏
+
+### 6.3 性能检查清单
+- [ ] 使用 transform 和 opacity 动画
+- [ ] 避免在滚动回调中做重操作
+- [ ] 限制同时运行的动画数量
+- [ ] 移动端考虑简化或禁用动画
+- [ ] 动画完成后清理资源
+- [ ] 使用 Performance 面板验证帧率（目标 60fps）
+
+## 总结
+
+GSAP 是一个功能强大的动画库，但要充分发挥其潜力需要：
+
+1. **理解浏览器渲染机制**：知道哪些属性高效，哪些低效
+2. **善用 Timeline**：组织复杂的动画序列
+3. **掌握 ScrollTrigger**：创建流畅的滚动动画
+4. **持续优化性能**：特别是在移动端和低配设备上
+5. **调试和测量**：用数据说话，而不是凭感觉
+
+记住，最好的动画是用户几乎注意不到的动画——它们让体验更流畅，而不是分散注意力。
+`
+                    },
+                    'AI辅助设计：设计师的新伙伴': {
+                        category: '行业',
+                        date: '2026-03-15',
+                        tags: ['趋势', 'UI/UX'],
+                        content: `
+# AI辅助设计：设计师的新伙伴
+
+人工智能正在改变设计行业。从生成式 AI 到智能辅助工具，设计师的工作方式正在经历深刻变革。本文将探讨如何与 AI 协作，而非被 AI 取代。
+
+## 一、AI 能做什么？
+
+### 1.1 生成式设计
+
+#### 概念可视化
+\`\`\`javascript
+// AI 设计工作流示例
+const aiDesignWorkflow = {
+    concept: "描述想法：'一个极简风格的金融应用登录页面'",
+    generate: "AI 生成 10 个不同方向",
+    select: "设计师选择最佳方向",
+    refine: "AI 生成变体，设计师微调",
+    finalize: "设计师完成高保真设计"
+};
+\`\`\`
+
+#### 常见应用
+- **UI 概念**：基于文本描述生成界面设计
+- **图标和插图**：快速创建自定义图标
+- **品牌视觉**：生成 Logo 概念和品牌变体
+- **营销素材**：社交媒体图片、横幅广告
+
+### 1.2 智能辅助
+
+#### 自动化任务
+| 任务 | AI 能力 | 设计师角色 |
+|------|---------|------------|
+| 图片裁剪 | 智能识别主体自动裁剪 | 审核和微调 |
+| 颜色提取 | 从图片提取配色方案 | 选择和调整 |
+| 内容生成 | 生成占位文本、产品描述 | 编辑和优化 |
+| 布局建议 | 基于内容推荐布局 | 评估和选择 |
+
+### 1.3 数据分析
+
+#### 用户行为洞察
+- **热力图分析**：AI 识别用户关注区域
+- **漏斗分析**：自动发现流失点
+- **A/B 测试**：智能分析测试结果
+- **预测建模**：预测设计变更的影响
+
+## 二、AI 不能做什么？
+
+### 2.1 核心价值
+
+#### 战略思维
+> "AI 可以生成 100 个方案，但无法判断哪个方案最符合商业目标。"
+
+- **理解业务上下文**：产品定位、市场竞争、品牌战略
+- **权衡取舍**：在用户体验和商业目标之间找到平衡
+- **长期规划**：设计系统的演进、产品路线图
+
+#### 创意判断
+- **品味**：什么是"好"的设计？
+- **情感**：设计应该传递什么感受？
+- **创新**：突破常规，创造前所未有的体验
+
+#### 同理心
+- **理解用户**：真正理解用户的痛苦和渴望
+- **文化敏感度**：不同文化背景的用户需求
+- **无障碍设计**：为所有用户设计的同理心
+
+### 2.2 一个案例
+
+假设你要设计一个老年人使用的健康应用：
+
+**AI 可以：**
+- 生成大字体、高对比度的界面
+- 推荐简单的导航结构
+- 提供常见的功能布局
+
+**但 AI 可能无法：**
+- 理解老年人可能对新技术的焦虑感
+- 感知到某些"标准"交互模式对他们来说并不直观
+- 考虑到视力下降、手抖等生理因素的综合影响
+- 体会到"让老年人感到有能力而非被照顾"的情感需求
+
+## 三、设计师的新角色
+
+### 3.1 AI 训练师
+
+#### 提示工程（Prompt Engineering）
+\`\`\`javascript
+// 好的提示 vs 坏的提示
+
+// ❌ 太模糊
+const badPrompt = "设计一个好看的登录页面";
+
+// ✅ 具体且有上下文
+const goodPrompt = {
+    context: "金融科技初创公司，目标用户是年轻专业人士",
+    style: "极简、现代、可信赖",
+    elements: [
+        "品牌 Logo 居上",
+        "邮箱和密码输入框",
+        "社交登录选项（Google、Apple）",
+        "忘记密码链接",
+        "注册引导"
+    ],
+    constraints: "符合 WCAG 2.1 AA 级无障碍标准",
+    reference: "类似 Notion、Linear 的设计风格"
+};
+\`\`\`
+
+#### 反馈循环
+1. **生成**：AI 基于提示生成方案
+2. **评估**：设计师评估哪些符合预期
+3. **细化**：提供具体的反馈（"这个按钮太小了"）
+4. **再生成**：AI 基于反馈生成新版本
+
+### 3.2 质量守门员
+
+#### 验证 AI 输出
+| 检查项 | 说明 |
+|--------|------|
+| 品牌一致性 | 是否符合品牌视觉系统？ |
+| 无障碍标准 | 颜色对比度、字体大小是否达标？ |
+| 交互规范 | 是否符合设计系统的组件规范？ |
+| 业务逻辑 | 功能流程是否正确？ |
+| 边缘情况 | 错误状态、空状态是否考虑到？ |
+
+#### 一个真实的例子
+AI 可能生成一个"看起来很棒"的表单，但：
+- 标签和输入框的关联不符合无障碍标准
+- 颜色对比度对色弱用户不友好
+- 错误提示不够明确
+- 缺少键盘导航支持
+
+这就是设计师需要介入的地方。
+
+### 3.3 系统思考者
+
+#### 设计系统维护
+AI 可以生成单个界面，但很难：
+- 保持组件库的一致性
+- 理解组件之间的依赖关系
+- 维护设计令牌的语义
+- 确保跨平台的一致性
+
+#### 长期战略
+- **设计系统演进**：何时引入新组件？如何处理旧组件？
+- **技术集成**：设计系统如何与开发工作流集成？
+- **团队培训**：如何让团队成员正确使用设计系统？
+
+## 四、实用的 AI 工作流
+
+### 4.1 探索阶段
+
+#### AI 辅助头脑风暴
+\`\`\`javascript
+const explorationWorkflow = {
+    step1: {
+        action: "收集参考",
+        aiTool: "Midjourney、DALL-E",
+        prompt: "收集 20 个不同风格的电商产品页面参考"
+    },
+    step2: {
+        action: "情绪板",
+        aiTool: "AI 拼贴工具",
+        prompt: "基于参考创建 3 个不同方向的情绪板"
+    },
+    step3: {
+        action: "快速原型",
+        aiTool: "UI 生成工具",
+        prompt: "为每个方向生成 2-3 个关键页面"
+    },
+    step4: {
+        action: "用户测试",
+        aiTool: "原型测试工具（可选 AI 分析）",
+        prompt: "用低保真原型快速验证用户偏好"
+    }
+};
+\`\`\`
+
+### 4.2 设计阶段
+
+#### AI 加速执行
+1. **组件生成**：基于描述生成组件变体
+2. **内容填充**：生成真实感的占位内容
+3. **状态扩展**：为组件生成不同状态（悬停、禁用、错误等）
+4. **响应式适配**：自动生成不同断点的布局
+
+### 4.3 验证阶段
+
+#### AI 辅助测试
+- **无障碍扫描**：AI 自动检测无障碍问题
+- **用户测试分析**：AI 分析用户测试视频，识别痛点
+- **A/B 测试**：AI 分析测试结果，推荐最优方案
+
+## 五、技能升级建议
+
+### 5.1 新技能清单
+
+#### 技术能力
+- **AI 工具熟练**：掌握主流 AI 设计工具
+- **提示工程**：写好 AI 提示的能力
+- **批判性思维**：评估 AI 输出的质量
+- **数据素养**：理解和利用 AI 分析结果
+
+#### 软技能
+- **战略思维**：从商业角度思考设计
+- **沟通能力**：向非设计师解释设计决策
+- **领导力**：带领团队，建立设计愿景
+- **持续学习**：快速适应新技术和工具
+
+### 5.2 具体建议
+
+#### 短期（现在开始）
+1. **尝试工具**：每周花 1-2 小时探索新的 AI 设计工具
+2. **建立工作流**：找到适合自己的 AI 辅助工作流
+3. **分享经验**：在团队中分享 AI 使用心得
+
+#### 中期（未来 1-2 年）
+1. **深化战略**：更多参与产品战略讨论
+2. **系统思维**：专注于设计系统和架构
+3. **用户研究**：深化对用户的理解（AI 无法替代的部分）
+
+#### 长期（未来 3-5 年）
+1. **跨领域**：了解产品管理、数据分析等相关领域
+2. **领导力**：培养领导能力，影响更大范围的决策
+3. **创新**：探索 AI 时代的新设计可能性
+
+## 六、心态调整
+
+### 6.1 正确的心态
+
+#### 拥抱变化，而非恐惧
+> "AI 不会取代设计师，但会使用 AI 的设计师可能取代不使用 AI 的设计师。"
+
+#### 从执行者到导演
+- **以前**：设计师负责画好每个像素
+- **现在**：设计师负责定义愿景、选择方向、把控质量
+- **未来**：设计师负责创造 AI 无法创造的价值
+
+### 6.2 保持竞争优势
+
+#### 专注于 AI 难以复制的能力
+1. **深度理解用户**：真正的同理心，而非表面的数据
+2. **创造性问题解决**：重新定义问题，而非优化现有方案
+3. **战略思维**：连接设计与商业目标
+4. **情感连接**：创造有意义的用户体验
+5. **伦理判断**：平衡商业利益和用户福祉
+
+## 总结
+
+AI 不是设计师的替代品，而是强大的放大器。关键在于：
+
+1. **理解边界**：知道 AI 能做什么，不能做什么
+2. **提升技能**：掌握与 AI 协作的新技能
+3. **调整角色**：从执行者转向战略思考者和质量守门员
+4. **保持优势**：专注于同理心、创造力、战略思维等核心能力
+
+最好的设计师不会与 AI 竞争，而是学会与 AI 协作，让 AI 处理繁琐的工作，自己专注于真正有价值的创造性思考。
+
+未来已来，让我们拥抱它，而不是恐惧它。
+`
+                    }
+                };
+
+                // ========== 博客筛选功能 ==========
+                let selectedCategory = 'all';
+                let selectedTag = 'all';
+                
+                // 分类按钮点击
+                document.querySelectorAll('.blog-category-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectedCategory = this.getAttribute('data-category');
+                        
+                        // 更新按钮样式
+                        document.querySelectorAll('.blog-category-btn').forEach(b => {
+                            b.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        filterBlogPosts();
+                    });
+                });
+                
+                // 标签按钮点击
+                document.querySelectorAll('.blog-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectedTag = this.getAttribute('data-tag');
+                        
+                        // 更新按钮样式
+                        document.querySelectorAll('.blog-tag-btn').forEach(b => {
+                            b.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        filterBlogPosts();
+                    });
+                });
+                
+                // 筛选博客文章
+                function filterBlogPosts() {
+                    const blogCards = document.querySelectorAll('.blog-card');
+                    
+                    blogCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        const cardTags = card.getAttribute('data-tags').split(',');
+                        
+                        const matchesCategory = selectedCategory === 'all' || cardCategory === selectedCategory;
+                        const matchesTag = selectedTag === 'all' || cardTags.includes(selectedTag);
+                        
+                        if (matchesCategory && matchesTag) {
+                            gsap.to(card, {
+                                opacity: 1,
+                                scale: 1,
+                                duration: 0.5,
+                                ease: 'power2.out',
+                                onComplete: function() {
+                                    card.style.display = 'block';
+                                }
+                            });
+                        } else {
+                            gsap.to(card, {
+                                opacity: 0,
+                                scale: 0.8,
+                                duration: 0.5,
+                                ease: 'power2.in',
+                                onComplete: function() {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                }
+
+                // ========== 博客详情模态框 ==========
+                const blogModal = document.getElementById('blog-modal');
+                const blogModalClose = document.getElementById('blog-modal-close');
+                const blogModalBackdrop = document.getElementById('blog-modal-backdrop');
+                let currentComments = [];
+                
+                // 博客卡片点击事件
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const title = this.querySelector('h3').textContent;
+                        const imageSrc = this.querySelector('img').src;
+                        const blogPost = blogPostsData[title];
+                        
+                        if (blogPost) {
+                            // 填充模态框内容
+                            document.querySelector('#blog-modal-image img').src = imageSrc;
+                            document.getElementById('blog-modal-category').textContent = blogPost.category;
+                            document.getElementById('blog-modal-date').textContent = blogPost.date;
+                            document.getElementById('blog-modal-title').textContent = title;
+                            
+                            // 填充标签
+                            const tagsContainer = document.getElementById('blog-modal-tags');
+                            tagsContainer.innerHTML = '';
+                            blogPost.tags.forEach(tag => {
+                                const span = document.createElement('span');
+                                span.className = 'text-xs text-gray-dark dark:text-dark-text-muted';
+                                span.textContent = '#' + tag;
+                                tagsContainer.appendChild(span);
+                            });
+                            
+                            // 渲染 Markdown 内容
+                            const contentBody = document.getElementById('blog-modal-content-body');
+                            contentBody.innerHTML = marked.parse(blogPost.content);
+                            
+                            // 重置评论
+                            currentComments = [];
+                            updateCommentsList();
+                            
+                            // 显示模态框
+                            blogModal.classList.remove('hidden');
+                            gsap.fromTo('#blog-modal-content', 
+                                { opacity: 0, y: 50 },
+                                { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+                            );
+                            gsap.fromTo('#blog-modal-backdrop', 
+                                { opacity: 0 },
+                                { opacity: 1, duration: 0.3 }
+                            );
+                            
+                            // 阻止页面滚动
+                            document.body.style.overflow = 'hidden';
+                        }
+                    });
+                });
+                
+                // 关闭博客模态框
+                function closeBlogModal() {
+                    gsap.to('#blog-modal-content', {
+                        opacity: 0,
+                        y: 50,
+                        duration: 0.3,
+                        ease: 'power2.in',
+                        onComplete: function() {
+                            blogModal.classList.add('hidden');
+                            document.body.style.overflow = '';
+                        }
+                    });
+                    gsap.to('#blog-modal-backdrop', { opacity: 0, duration: 0.3 });
+                }
+                
+                blogModalClose.addEventListener('click', closeBlogModal);
+                blogModalBackdrop.addEventListener('click', closeBlogModal);
+                
+                // 按 ESC 键关闭模态框
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && !blogModal.classList.contains('hidden')) {
+                        closeBlogModal();
+                    }
+                });
+
+                // ========== 评论功能 ==========
+                const commentForm = document.getElementById('comment-form');
+                
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('comment-name').value;
+                    const email = document.getElementById('comment-email').value;
+                    const content = document.getElementById('comment-content').value;
+                    
+                    // 添加评论
+                    const newComment = {
+                        name: name,
+                        email: email,
+                        content: content,
+                        date: new Date().toLocaleDateString('zh-CN')
+                    };
+                    
+                    currentComments.unshift(newComment);
+                    updateCommentsList();
+                    
+                    // 重置表单
+                    commentForm.reset();
+                    
+                    // 显示成功消息
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = '评论发表成功！';
+                    submitBtn.classList.add('bg-green-600');
+                    
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.classList.remove('bg-green-600');
+                    }, 2000);
+                });
+                
+                function updateCommentsList() {
+                    const commentsList = document.getElementById('comments-list');
+                    const commentCount = document.getElementById('comment-count');
+                    
+                    commentCount.textContent = currentComments.length;
+                    
+                    if (currentComments.length === 0) {
+                        commentsList.innerHTML = '<p class="text-center text-gray-dark dark:text-dark-text-muted py-8">暂无评论，来发表第一条评论吧！</p>';
+                    } else {
+                        commentsList.innerHTML = currentComments.map(comment => \`
+                            <div class="comment-item">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span class="text-sm font-bold text-black dark:text-white">\${comment.name.charAt(0).toUpperCase()}</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-medium text-black dark:text-white">\${comment.name}</span>
+                                            <span class="text-xs text-gray-dark dark:text-dark-text-muted">\${comment.date}</span>
+                                        </div>
+                                        <p class="text-gray-dark dark:text-dark-text-muted font-light">\${comment.content}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        \`).join('');
+                    }
+                }
+
+                // ========== 时间线展开/收起功能 ==========
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    const header = item.querySelector('.timeline-header');
+                    const content = item.querySelector('.timeline-content');
+                    const expandBtn = item.querySelector('.timeline-expand-btn');
+                    
+                    if (header && content && item.getAttribute('data-expandable') === 'true') {
+                        header.addEventListener('click', function() {
+                            const isExpanded = !content.classList.contains('hidden');
+                            
+                            if (isExpanded) {
+                                // 收起
+                                gsap.to(content, {
+                                    height: 0,
+                                    opacity: 0,
+                                    duration: 0.3,
+                                    ease: 'power2.in',
+                                    onComplete: function() {
+                                        content.classList.add('hidden');
+                                        content.style.height = '';
+                                    }
+                                });
+                                gsap.to(expandBtn, { rotation: 0, duration: 0.3 });
+                            } else {
+                                // 展开
+                                content.classList.remove('hidden');
+                                const targetHeight = content.scrollHeight;
+                                gsap.fromTo(content, 
+                                    { height: 0, opacity: 0 },
+                                    { height: targetHeight, opacity: 1, duration: 0.4, ease: 'power2.out' }
+                                );
+                                gsap.to(expandBtn, { rotation: 180, duration: 0.3 });
+                            }
+                        });
+                    }
+                });
+
+                // ========== 技能进度条动画 ==========
+                const skillBars = document.querySelectorAll('.skill-bar-fill');
+                
+                skillBars.forEach(bar => {
+                    const skillValue = bar.getAttribute('data-skill');
+                    
+                    ScrollTrigger.create({
+                        trigger: bar,
+                        start: 'top 85%',
+                        onEnter: function() {
+                            gsap.to(bar, {
+                                width: skillValue + '%',
+                                duration: 1.5,
+                                ease: 'power2.out'
+                            });
+                        },
+                        once: true
+                    });
+                });
+
+                // ========== 技能雷达图 ==========
+                function initRadarChart() {
+                    const canvas = document.getElementById('skillRadarChart');
+                    if (!canvas) return;
+                    
+                    const ctx = canvas.getContext('2d');
+                    const isDark = document.documentElement.classList.contains('dark');
+                    
+                    // 检测主题变化
+                    const updateChartTheme = () => {
+                        const currentIsDark = document.documentElement.classList.contains('dark');
+                        if (skillRadarChart) {
+                            skillRadarChart.data.datasets[0].borderColor = currentIsDark ? '#ffffff' : '#000000';
+                            skillRadarChart.data.datasets[0].backgroundColor = currentIsDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
+                            skillRadarChart.data.datasets[0].pointBackgroundColor = currentIsDark ? '#ffffff' : '#000000';
+                            skillRadarChart.options.scales.r.pointLabels.color = currentIsDark ? '#999999' : '#333333';
+                            skillRadarChart.options.scales.r.grid.color = currentIsDark ? '#333333' : '#e0e0e0';
+                            skillRadarChart.options.scales.r.angleLines.color = currentIsDark ? '#333333' : '#e0e0e0';
+                            skillRadarChart.update();
+                        }
+                    };
+                    
+                    // 监听主题切换
+                    const observer = new MutationObserver((mutations) => {
+                        mutations.forEach((mutation) => {
+                            if (mutation.attributeName === 'class') {
+                                updateChartTheme();
+                            }
+                        });
+                    });
+                    observer.observe(document.documentElement, { attributes: true });
+                    
+                    const skillRadarChart = new Chart(ctx, {
+                        type: 'radar',
+                        data: {
+                            labels: ['UI设计', 'UX研究', '视觉设计', '前端开发', '交互设计', '品牌设计'],
+                            datasets: [{
+                                label: '技能水平',
+                                data: [95, 88, 90, 80, 92, 85],
+                                borderColor: isDark ? '#ffffff' : '#000000',
+                                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)',
+                                borderWidth: 2,
+                                pointBackgroundColor: isDark ? '#ffffff' : '#000000',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: isDark ? '#ffffff' : '#000000'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            animation: {
+                                duration: 2000,
+                                easing: 'easeOutQuart'
+                            },
+                            scales: {
+                                r: {
+                                    beginAtZero: true,
+                                    max: 100,
+                                    ticks: {
+                                        stepSize: 20,
+                                        display: false
+                                    },
+                                    pointLabels: {
+                                        font: {
+                                            size: 12,
+                                            family: 'Inter, system-ui, sans-serif'
+                                        },
+                                        color: isDark ? '#999999' : '#333333'
+                                    },
+                                    grid: {
+                                        color: isDark ? '#333333' : '#e0e0e0'
+                                    },
+                                    angleLines: {
+                                        color: isDark ? '#333333' : '#e0e0e0'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return context.label + ': ' + context.raw + '%';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    
+                    // 滚动触发动画
+                    ScrollTrigger.create({
+                        trigger: '#skillRadarChart',
+                        start: 'top 85%',
+                        onEnter: function() {
+                            if (skillRadarChart) {
+                                skillRadarChart.data.datasets[0].data = [95, 88, 90, 80, 92, 85];
+                                skillRadarChart.update();
+                            }
+                        },
+                        once: true
+                    });
+                }
+                
+                // 初始化雷达图
+                initRadarChart();
+
+                // ========== 按钮微交互效果 ==========
+                const buttons = document.querySelectorAll('button:not(#theme-toggle):not(#mobile-menu-btn)');
+                buttons.forEach(btn => {
+                    if (!btn.classList.contains('timeline-expand-btn')) {
+                        btn.classList.add('btn-micro');
+                    }
                 });
             }
 
