@@ -2532,6 +2532,11 @@
                     Renderer.renderAll();
                 }
 
+                // 初始化图片懒加载（在图片元素创建之后）
+                if (typeof initLazyLoading === 'function') {
+                    initLazyLoading();
+                }
+
                 // Hero 标题逐字动画
                 const heroTitle = document.getElementById('hero-title');
                 if (heroTitle) {
