@@ -585,13 +585,13 @@
         <div class="container mx-auto px-6 py-6 flex justify-between items-center">
             <a href="#hero" class="text-xl font-bold tracking-wider nav-link text-black dark:text-white">PORTFOLIO</a>
             <div class="hidden md:flex space-x-8">
-                <a href="#hero" class="nav-link text-black dark:text-white">首页</a>
-                <a href="#portfolio" class="nav-link text-black dark:text-white">作品集</a>
-                <a href="#blog" class="nav-link text-black dark:text-white">博客</a>
-                <a href="#timeline" class="nav-link text-black dark:text-white">经历</a>
-                <a href="#skills" class="nav-link text-black dark:text-white">技能</a>
-                <a href="#about" class="nav-link text-black dark:text-white">关于我</a>
-                <a href="#contact" class="nav-link text-black dark:text-white">联系方式</a>
+                <a href="#hero" class="nav-link text-black dark:text-white" data-i18n="navigation.home">首页</a>
+                <a href="#portfolio" class="nav-link text-black dark:text-white" data-i18n="navigation.portfolio">作品集</a>
+                <a href="#blog" class="nav-link text-black dark:text-white" data-i18n="navigation.blog">博客</a>
+                <a href="#timeline" class="nav-link text-black dark:text-white" data-i18n="navigation.timeline">经历</a>
+                <a href="#skills" class="nav-link text-black dark:text-white" data-i18n="navigation.skills">技能</a>
+                <a href="#about" class="nav-link text-black dark:text-white" data-i18n="navigation.about">关于我</a>
+                <a href="#contact" class="nav-link text-black dark:text-white" data-i18n="navigation.contact">联系方式</a>
             </div>
             <div class="flex items-center space-x-4">
                 <div class="relative hidden md:block">
@@ -800,6 +800,25 @@
                             </svg>
                             <span class="font-light text-black dark:text-white" data-i18n="contact.contactInfo.location">中国，上海</span>
                         </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-light mb-2 text-black dark:text-white" data-i18n="contact.form.name">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-light mb-2 text-black dark:text-white" data-i18n="contact.form.email">邮箱</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-light mb-2 text-black dark:text-white" data-i18n="contact.form.message">留言</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-6 py-3 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-dark dark:hover:bg-gray-medium transition-colors duration-300 font-light" data-i18n="contact.form.submit">
+                                发送消息
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -2459,46 +2478,45 @@
 
         document.addEventListener('DOMContentLoaded', async function() {
             // ========== 预加载动�?==========
-            function initPreloader() {
+            async function initPreloader() {
                 const preloader = document.getElementById('preloader');
                 const preloaderText1 = document.getElementById('preloader-text-1');
                 const preloaderText2 = document.getElementById('preloader-text-2');
                 const loaderProgress = document.getElementById('loader-progress');
                 const mainContent = document.getElementById('main-content');
 
-                // 设置初始状�?
                 gsap.set(preloaderText1, { x: -50, opacity: 0 });
                 gsap.set(preloaderText2, { x: 50, opacity: 0 });
 
-                // 创建时间�?
                 const tl = gsap.timeline();
 
-                // 文字拆分动画
                 tl.to(preloaderText1, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.5)
                   .to(preloaderText2, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.5);
 
-                // 进度数字动画
+                try {
+                    await initApp();
+                } catch (error) {
+                    console.error('Error initializing app:', error);
+                }
+
                 const progressObj = { progress: 0 };
                 gsap.to(progressObj, {
                     progress: 100,
-                    duration: 2,
+                    duration: 1,
                     ease: "power1.out",
                     onUpdate: function() {
                         loaderProgress.textContent = Math.round(progressObj.progress) + '%';
                     },
                     onComplete: function() {
-                        // 预加载层淡出
                         gsap.to(preloader, {
                             opacity: 0,
                             duration: 0.8,
                             onComplete: function() {
                                 preloader.style.display = 'none';
-                                // 显示主要内容
                                 gsap.to(mainContent, {
                                     opacity: 1,
                                     duration: 1,
                                     onComplete: function() {
-                                        // 初始化其他动�?
                                         initAnimations();
                                     }
                                 });
@@ -3852,6 +3870,11 @@
                 }
                 
                 initLazyLoading();
+
+                // ========== 表单验证初始化 ==========
+                if (window.FormManager) {
+                    FormManager.init();
+                }
 
                 // ========== 按钮微交互效�?==========
                 const buttons = document.querySelectorAll('button:not(#theme-toggle):not(#mobile-menu-btn)');
