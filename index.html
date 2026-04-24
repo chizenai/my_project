@@ -134,6 +134,86 @@
             height: 300px;
         }
         
+        /* 图片懒加载样式 */
+        .lazy-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+        }
+        
+        .lazy-image.loaded {
+            opacity: 1;
+        }
+        
+        .lazy-image.error {
+            opacity: 1;
+        }
+        
+        .lazy-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .lazy-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        
+        .lazy-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lazy-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .dark .lazy-spinner {
+            border-color: #333;
+            border-top-color: #fff;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .lazy-error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .dark .lazy-error {
+            color: #999;
+        }
+        
+        .lazy-error svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+        
         /* 时间线样�?*/
         .timeline-item {
             position: relative;
@@ -471,6 +551,14 @@
                 <a href="#contact" class="nav-link text-black dark:text-white">联系方式</a>
             </div>
             <div class="flex items-center space-x-4">
+                <div class="relative hidden md:block">
+                    <input type="text" id="search-input" placeholder="搜索..." class="w-48 px-4 py-2 pr-10 bg-white/10 dark:bg-dark-card/50 border border-gray-medium dark:border-dark-border rounded-full text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 backdrop-blur-sm">
+                    <button id="search-btn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-dark dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
                 <button id="theme-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-light dark:hover:bg-dark-card transition-colors duration-300 text-black dark:text-white">
                     <svg id="sun-icon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -489,6 +577,14 @@
         <!-- 移动端菜�?-->
         <div id="mobile-menu" class="md:hidden hidden bg-white/95 dark:bg-dark-bg/95 glass-effect border-t border-gray-light dark:border-dark-border">
             <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <div class="relative">
+                    <input type="text" id="search-input-mobile" placeholder="搜索..." class="w-full px-4 py-2 pr-10 bg-white/10 dark:bg-dark-card/50 border border-gray-medium dark:border-dark-border rounded-full text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 backdrop-blur-sm">
+                    <button id="search-btn-mobile" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-dark dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
                 <a href="#hero" class="py-2 nav-link text-black dark:text-white">首页</a>
                 <a href="#portfolio" class="py-2 nav-link text-black dark:text-white">作品集</a>
                 <a href="#blog" class="py-2 nav-link text-black dark:text-white">博客</a>
@@ -534,7 +630,12 @@
                     <div class="portfolio-card perspective-1000" data-category="web">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20web%20design%20mockup%20black%20and%20white&image_size=square_hd" alt="项目1" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20web%20design%20mockup%20black%20and%20white&image_size=square_hd" alt="项目1" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">简约网站设计</h3>
@@ -548,7 +649,12 @@
                     <div class="portfolio-card perspective-1000" data-category="app">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20app%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目2" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20app%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目2" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">移动应用界面</h3>
@@ -562,7 +668,12 @@
                     <div class="portfolio-card perspective-1000" data-category="brand">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=brand%20identity%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目3" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=brand%20identity%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目3" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">品牌标识设计</h3>
@@ -576,7 +687,12 @@
                     <div class="portfolio-card perspective-1000" data-category="web">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ecommerce%20website%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目4" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ecommerce%20website%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目4" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">电商平台设计</h3>
@@ -590,7 +706,12 @@
                     <div class="portfolio-card perspective-1000" data-category="ui">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dashboard%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目5" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dashboard%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目5" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">数据仪表盘</h3>
@@ -604,7 +725,12 @@
                     <div class="portfolio-card perspective-1000" data-category="web">
                         <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
                             <div class="h-64 bg-gray-medium overflow-hidden">
-                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=landing%20page%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目6" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=landing%20page%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目6" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold mb-2 text-black dark:text-white">落地页设计</h3>
@@ -647,7 +773,12 @@
                     <!-- 博客卡片 1 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX,设计系统">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20ui%20ux%20design%20workflow%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20ui%20ux%20design%20workflow%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -666,7 +797,12 @@
                     <!-- 博客卡片 2 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端,设计系统">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20development%20code%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20development%20code%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -685,7 +821,12 @@
                     <!-- 博客卡片 3 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=design%20trends%202026%20abstract%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=design%20trends%202026%20abstract%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -703,7 +844,12 @@
                     <!-- 博客卡片 4 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20experience%20research%20methodology%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20experience%20research%20methodology%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -721,7 +867,12 @@
                     <!-- 博客卡片 5 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20animation%20gsap%20code%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20animation%20gsap%20code%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -739,7 +890,12 @@
                     <!-- 博客卡片 6 -->
                     <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势,UI/UX">
                         <div class="h-48 bg-gray-medium overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20design%20tools%20future%20black%20white&image_size=square_hd" alt="博客封面" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20design%20tools%20future%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
+                            </div>
                         </div>
                         <div class="p-6">
                             <div class="flex flex-wrap gap-2 mb-3">
@@ -1095,7 +1251,12 @@
                 <div class="flex flex-col md:flex-row items-center gap-12">
                     <div class="w-full md:w-1/2">
                         <div class="aspect-square bg-gray-light dark:bg-dark-card overflow-hidden">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20photography%20black%20and%20white%20minimalist&image_size=square_hd" alt="个人照片" class="w-full h-full object-cover">
+                            <div class="lazy-container">
+                                <div class="lazy-placeholder lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20photography%20black%20and%20white%20minimalist&image_size=square_hd" alt="个人照片" class="lazy-image">
+                            </div>
                         </div>
                     </div>
                     <div class="w-full md:w-1/2">
@@ -1225,6 +1386,26 @@
         </div>
     </div>
 
+    <!-- 搜索结果模态框 -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden">
+        <div id="search-modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="relative min-h-screen flex items-start justify-center p-4 pt-20 overflow-y-auto">
+            <div id="search-modal-content" class="relative bg-white dark:bg-dark-card rounded-lg shadow-xl max-w-4xl w-full mb-20 max-h-[80vh] overflow-y-auto">
+                <button id="search-modal-close" class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black shadow-lg hover:scale-110 transition-all duration-300 z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div class="p-6 md:p-8">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-black dark:text-white">搜索结果</h3>
+                    <div id="search-results">
+                        <p class="text-center text-gray-dark dark:text-dark-text-muted py-8">请输入关键词进行搜索</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 博客详情模态框 -->
     <div id="blog-modal" class="fixed inset-0 z-50 hidden">
         <div id="blog-modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
@@ -1286,10 +1467,187 @@
 
     <!-- JavaScript -->
     <script>
+        // 评论存储管理器
+        const CommentStorageManager = {
+            STORAGE_KEY_PREFIX: 'portfolio_comments_',
+            VERSION_KEY: 'portfolio_comments_version',
+            CURRENT_VERSION: '1.0.0',
+            
+            generateBlogId(title) {
+                return title.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '_').replace(/^_|_$/g, '');
+            },
+            
+            getStorageKey(blogId) {
+                return this.STORAGE_KEY_PREFIX + blogId;
+            },
+            
+            getAllBlogIds() {
+                const blogIds = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith(this.STORAGE_KEY_PREFIX)) {
+                        blogIds.push(key.substring(this.STORAGE_KEY_PREFIX.length));
+                    }
+                }
+                return blogIds;
+            },
+            
+            getComments(blogId) {
+                const key = this.getStorageKey(blogId);
+                const data = localStorage.getItem(key);
+                if (data) {
+                    try {
+                        return JSON.parse(data);
+                    } catch (e) {
+                        console.error('解析评论数据失败:', e);
+                        return [];
+                    }
+                }
+                return [];
+            },
+            
+            saveComments(blogId, comments) {
+                const key = this.getStorageKey(blogId);
+                try {
+                    localStorage.setItem(key, JSON.stringify(comments));
+                    return true;
+                } catch (e) {
+                    console.error('保存评论数据失败:', e);
+                    return false;
+                }
+            },
+            
+            addComment(blogId, comment) {
+                const comments = this.getComments(blogId);
+                const newComment = {
+                    id: Date.now().toString(),
+                    ...comment,
+                    createdAt: new Date().toISOString()
+                };
+                comments.unshift(newComment);
+                this.saveComments(blogId, comments);
+                return newComment;
+            },
+            
+            updateComment(blogId, commentId, updates) {
+                const comments = this.getComments(blogId);
+                const index = comments.findIndex(c => c.id === commentId);
+                if (index !== -1) {
+                    comments[index] = {
+                        ...comments[index],
+                        ...updates,
+                        updatedAt: new Date().toISOString()
+                    };
+                    this.saveComments(blogId, comments);
+                    return comments[index];
+                }
+                return null;
+            },
+            
+            deleteComment(blogId, commentId) {
+                const comments = this.getComments(blogId);
+                const index = comments.findIndex(c => c.id === commentId);
+                if (index !== -1) {
+                    comments.splice(index, 1);
+                    this.saveComments(blogId, comments);
+                    return true;
+                }
+                return false;
+            },
+            
+            getComment(blogId, commentId) {
+                const comments = this.getComments(blogId);
+                return comments.find(c => c.id === commentId);
+            },
+            
+            getTotalCommentsCount() {
+                const blogIds = this.getAllBlogIds();
+                let total = 0;
+                blogIds.forEach(id => {
+                    total += this.getComments(id).length;
+                });
+                return total;
+            },
+            
+            migrateData() {
+                const savedVersion = localStorage.getItem(this.VERSION_KEY);
+                
+                if (!savedVersion) {
+                    const blogIds = this.getAllBlogIds();
+                    blogIds.forEach(blogId => {
+                        const comments = this.getComments(blogId);
+                        const migratedComments = comments.map(comment => {
+                            if (!comment.id) {
+                                comment.id = Math.random().toString(36).substring(2, 15);
+                            }
+                            if (!comment.createdAt) {
+                                comment.createdAt = new Date().toISOString();
+                            }
+                            return comment;
+                        });
+                        this.saveComments(blogId, migratedComments);
+                    });
+                    
+                    localStorage.setItem(this.VERSION_KEY, this.CURRENT_VERSION);
+                    console.log('评论数据迁移完成，版本:', this.CURRENT_VERSION);
+                } else if (savedVersion !== this.CURRENT_VERSION) {
+                    console.log('检测到新版本，执行数据迁移...');
+                    localStorage.setItem(this.VERSION_KEY, this.CURRENT_VERSION);
+                }
+            },
+            
+            clearAllComments() {
+                const blogIds = this.getAllBlogIds();
+                blogIds.forEach(id => {
+                    localStorage.removeItem(this.getStorageKey(id));
+                });
+                localStorage.removeItem(this.VERSION_KEY);
+            },
+            
+            exportAllComments() {
+                const data = {
+                    version: this.CURRENT_VERSION,
+                    exportedAt: new Date().toISOString(),
+                    blogs: {}
+                };
+                
+                const blogIds = this.getAllBlogIds();
+                blogIds.forEach(id => {
+                    data.blogs[id] = this.getComments(id);
+                });
+                
+                return JSON.stringify(data, null, 2);
+            },
+            
+            importComments(jsonData) {
+                try {
+                    const data = typeof jsonData === 'string' ? JSON.parse(jsonData) : jsonData;
+                    
+                    if (data.blogs) {
+                        Object.keys(data.blogs).forEach(blogId => {
+                            this.saveComments(blogId, data.blogs[blogId]);
+                        });
+                    }
+                    
+                    if (data.version) {
+                        localStorage.setItem(this.VERSION_KEY, data.version);
+                    }
+                    
+                    return true;
+                } catch (e) {
+                    console.error('导入评论数据失败:', e);
+                    return false;
+                }
+            }
+        };
+
         // 等待 DOM 加载完成
         document.addEventListener('DOMContentLoaded', function() {
             // 注册 GSAP 插件
             gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+            
+            // 执行评论数据迁移
+            CommentStorageManager.migrateData();
 
             // ========== 预加载动�?==========
             function initPreloader() {
@@ -1935,18 +2293,31 @@
                 const blogModal = document.getElementById('blog-modal');
                 const blogModalClose = document.getElementById('blog-modal-close');
                 const blogModalBackdrop = document.getElementById('blog-modal-backdrop');
-                let currentComments = [];
+                let currentBlogId = null;
                 
                 // 博客卡片点击事件
                 document.querySelectorAll('.blog-card').forEach(card => {
                     card.addEventListener('click', function() {
                         const title = this.querySelector('h3').textContent;
-                        const imageSrc = this.querySelector('img').src;
+                        const imageSrc = this.querySelector('img').getAttribute('data-src');
                         const blogPost = blogPostsData[title];
                         
                         if (blogPost) {
+                            currentBlogId = CommentStorageManager.generateBlogId(title);
+                            
                             // 填充模态框内容
-                            document.querySelector('#blog-modal-image img').src = imageSrc;
+                            const modalImage = document.querySelector('#blog-modal-image img');
+                            modalImage.setAttribute('data-src', imageSrc);
+                            
+                            if ('IntersectionObserver' in window) {
+                                modalImage.onload = function() {
+                                    modalImage.classList.add('loaded');
+                                };
+                                modalImage.src = imageSrc;
+                            } else {
+                                modalImage.src = imageSrc;
+                            }
+                            
                             document.getElementById('blog-modal-category').textContent = blogPost.category;
                             document.getElementById('blog-modal-date').textContent = blogPost.date;
                             document.getElementById('blog-modal-title').textContent = title;
@@ -1965,8 +2336,7 @@
                             const contentBody = document.getElementById('blog-modal-content-body');
                             contentBody.innerHTML = marked.parse(blogPost.content);
                             
-                            // 重置评论
-                            currentComments = [];
+                            // 加载并显示评论
                             updateCommentsList();
                             
                             // 显示模态框
@@ -2013,6 +2383,7 @@
 
                 // ========== 评论功能 ==========
                 const commentForm = document.getElementById('comment-form');
+                let editingCommentId = null;
                 
                 commentForm.addEventListener('submit', function(e) {
                     e.preventDefault();
@@ -2021,28 +2392,32 @@
                     const email = document.getElementById('comment-email').value;
                     const content = document.getElementById('comment-content').value;
                     
-                    // 添加评论
-                    const newComment = {
-                        name: name,
-                        email: email,
-                        content: content,
-                        date: new Date().toLocaleDateString('zh-CN')
-                    };
+                    if (editingCommentId) {
+                        CommentStorageManager.updateComment(currentBlogId, editingCommentId, {
+                            name: name,
+                            email: email,
+                            content: content
+                        });
+                        editingCommentId = null;
+                    } else {
+                        CommentStorageManager.addComment(currentBlogId, {
+                            name: name,
+                            email: email,
+                            content: content,
+                            date: new Date().toLocaleDateString('zh-CN')
+                        });
+                    }
                     
-                    currentComments.unshift(newComment);
                     updateCommentsList();
-                    
-                    // 重置表单
                     commentForm.reset();
                     
-                    // 显示成功消息
                     const submitBtn = this.querySelector('button[type="submit"]');
                     const originalText = submitBtn.textContent;
-                    submitBtn.textContent = '评论发表成功！';
+                    submitBtn.textContent = editingCommentId ? '评论更新成功！' : '评论发表成功！';
                     submitBtn.classList.add('bg-green-600');
                     
                     setTimeout(() => {
-                        submitBtn.textContent = originalText;
+                        submitBtn.textContent = '发表评论';
                         submitBtn.classList.remove('bg-green-600');
                     }, 2000);
                 });
@@ -2051,27 +2426,70 @@
                     const commentsList = document.getElementById('comments-list');
                     const commentCount = document.getElementById('comment-count');
                     
+                    const currentComments = CommentStorageManager.getComments(currentBlogId);
+                    
                     commentCount.textContent = currentComments.length;
                     
                     if (currentComments.length === 0) {
                         commentsList.innerHTML = '<p class="text-center text-gray-dark dark:text-dark-text-muted py-8">暂无评论，来发表第一条评论吧！</p>';
                     } else {
                         commentsList.innerHTML = currentComments.map(comment => `
-                            <div class="comment-item">
+                            <div class="comment-item" data-comment-id="${comment.id}">
                                 <div class="flex items-start gap-3">
                                     <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-full flex items-center justify-center flex-shrink-0">
                                         <span class="text-sm font-bold text-black dark:text-white">${comment.name.charAt(0).toUpperCase()}</span>
                                     </div>
                                     <div class="flex-1">
-                                        <div class="flex items-center gap-2 mb-1">
-                                            <span class="font-medium text-black dark:text-white">${comment.name}</span>
-                                            <span class="text-xs text-gray-dark dark:text-dark-text-muted">${comment.date}</span>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="font-medium text-black dark:text-white">${comment.name}</span>
+                                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">${comment.date}</span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button class="comment-edit-btn text-xs text-gray-dark dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors" data-comment-id="${comment.id}">
+                                                    编辑
+                                                </button>
+                                                <button class="comment-delete-btn text-xs text-red-500 hover:text-red-600 transition-colors" data-comment-id="${comment.id}">
+                                                    删除
+                                                </button>
+                                            </div>
                                         </div>
                                         <p class="text-gray-dark dark:text-dark-text-muted font-light">${comment.content}</p>
                                     </div>
                                 </div>
                             </div>
                         `).join('');
+                        
+                        document.querySelectorAll('.comment-edit-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const commentId = this.getAttribute('data-comment-id');
+                                const comment = CommentStorageManager.getComment(currentBlogId, commentId);
+                                if (comment) {
+                                    document.getElementById('comment-name').value = comment.name;
+                                    document.getElementById('comment-email').value = comment.email;
+                                    document.getElementById('comment-content').value = comment.content;
+                                    editingCommentId = commentId;
+                                    
+                                    const submitBtn = commentForm.querySelector('button[type="submit"]');
+                                    submitBtn.textContent = '更新评论';
+                                    
+                                    gsap.to(window, {
+                                        duration: 0.5,
+                                        scrollTo: { y: '#comment-form', offsetY: 100 }
+                                    });
+                                }
+                            });
+                        });
+                        
+                        document.querySelectorAll('.comment-delete-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const commentId = this.getAttribute('data-comment-id');
+                                if (confirm('确定要删除这条评论吗？')) {
+                                    CommentStorageManager.deleteComment(currentBlogId, commentId);
+                                    updateCommentsList();
+                                }
+                            });
+                        });
                     }
                 }
 
@@ -2241,6 +2659,342 @@
                 
                 // 初始化雷达图
                 initRadarChart();
+
+                // ========== 全站搜索功能 ==========
+                function initSearch() {
+                    const searchInput = document.getElementById('search-input');
+                    const searchInputMobile = document.getElementById('search-input-mobile');
+                    const searchBtn = document.getElementById('search-btn');
+                    const searchBtnMobile = document.getElementById('search-btn-mobile');
+                    const searchModal = document.getElementById('search-modal');
+                    const searchModalClose = document.getElementById('search-modal-close');
+                    const searchModalBackdrop = document.getElementById('search-modal-backdrop');
+                    const searchResults = document.getElementById('search-results');
+                    
+                    const searchIndex = buildSearchIndex();
+                    
+                    function buildSearchIndex() {
+                        const index = [];
+                        
+                        Object.keys(projectsData).forEach(title => {
+                            const project = projectsData[title];
+                            index.push({
+                                type: 'project',
+                                title: title,
+                                category: project.category,
+                                description: project.description,
+                                content: project.details.join(' '),
+                                data: project
+                            });
+                        });
+                        
+                        Object.keys(blogPostsData).forEach(title => {
+                            const post = blogPostsData[title];
+                            index.push({
+                                type: 'blog',
+                                title: title,
+                                category: post.category,
+                                tags: post.tags.join(' '),
+                                date: post.date,
+                                content: post.content.replace(/<[^>]*>/g, ''),
+                                data: post
+                            });
+                        });
+                        
+                        return index;
+                    }
+                    
+                    function search(query) {
+                        if (!query || query.trim() === '') {
+                            return [];
+                        }
+                        
+                        const lowerQuery = query.toLowerCase().trim();
+                        const results = [];
+                        
+                        searchIndex.forEach(item => {
+                            let score = 0;
+                            
+                            if (item.title.toLowerCase().includes(lowerQuery)) {
+                                score += 50;
+                            }
+                            
+                            if (item.category && item.category.toLowerCase().includes(lowerQuery)) {
+                                score += 30;
+                            }
+                            
+                            if (item.tags && item.tags.toLowerCase().includes(lowerQuery)) {
+                                score += 25;
+                            }
+                            
+                            if (item.description && item.description.toLowerCase().includes(lowerQuery)) {
+                                score += 20;
+                            }
+                            
+                            if (item.content && item.content.toLowerCase().includes(lowerQuery)) {
+                                score += 10;
+                            }
+                            
+                            if (score > 0) {
+                                results.push({
+                                    ...item,
+                                    score: score
+                                });
+                            }
+                        });
+                        
+                        return results.sort((a, b) => b.score - a.score);
+                    }
+                    
+                    function displayResults(results, query) {
+                        if (results.length === 0) {
+                            searchResults.innerHTML = `
+                                <div class="text-center py-12">
+                                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-light dark:text-dark-border" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <p class="text-lg font-medium text-gray-dark dark:text-dark-text-muted mb-2">未找到相关结果</p>
+                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted">请尝试使用其他关键词</p>
+                                </div>
+                            `;
+                            return;
+                        }
+                        
+                        let html = `<p class="text-sm text-gray-dark dark:text-dark-text-muted mb-6">找到 ${results.length} 个相关结果</p>`;
+                        
+                        results.forEach(result => {
+                            if (result.type === 'blog') {
+                                html += `
+                                    <div class="search-result-item mb-6 p-4 bg-gray-light dark:bg-dark-border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-type="blog" data-title="${result.title}">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-medium px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded">博客</span>
+                                            <span class="text-xs text-gray-dark dark:text-dark-text-muted">${result.category}</span>
+                                            <span class="text-xs text-gray-dark dark:text-dark-text-muted">${result.date}</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold mb-2 text-black dark:text-white">${highlightMatch(result.title, query)}</h4>
+                                        <p class="text-sm text-gray-dark dark:text-dark-text-muted line-clamp-2">${highlightMatch(result.content.substring(0, 150) + '...', query)}</p>
+                                    </div>
+                                `;
+                            } else if (result.type === 'project') {
+                                html += `
+                                    <div class="search-result-item mb-6 p-4 bg-gray-light dark:bg-dark-border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-type="project" data-title="${result.title}">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-medium px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded">作品集</span>
+                                            <span class="text-xs text-gray-dark dark:text-dark-text-muted">${result.category}</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold mb-2 text-black dark:text-white">${highlightMatch(result.title, query)}</h4>
+                                        <p class="text-sm text-gray-dark dark:text-dark-text-muted">${highlightMatch(result.description, query)}</p>
+                                    </div>
+                                `;
+                            }
+                        });
+                        
+                        searchResults.innerHTML = html;
+                        
+                        document.querySelectorAll('.search-result-item').forEach(item => {
+                            item.addEventListener('click', function() {
+                                const type = this.getAttribute('data-type');
+                                const title = this.getAttribute('data-title');
+                                closeSearchModal();
+                                
+                                if (type === 'blog') {
+                                    const blogCards = document.querySelectorAll('.blog-card');
+                                    blogCards.forEach(card => {
+                                        const cardTitle = card.querySelector('h3').textContent;
+                                        if (cardTitle === title) {
+                                            card.click();
+                                        }
+                                    });
+                                } else if (type === 'project') {
+                                    const portfolioCards = document.querySelectorAll('.portfolio-card');
+                                    portfolioCards.forEach(card => {
+                                        const cardTitle = card.querySelector('h3').textContent;
+                                        if (cardTitle === title) {
+                                            card.click();
+                                        }
+                                    });
+                                }
+                            });
+                        });
+                    }
+                    
+                    function highlightMatch(text, query) {
+                        if (!query || query.trim() === '') return text;
+                        
+                        const lowerQuery = query.toLowerCase().trim();
+                        const regex = new RegExp(`(${escapeRegExp(lowerQuery)})`, 'gi');
+                        
+                        return text.replace(regex, '<mark class="bg-yellow-200 dark:bg-yellow-800 px-1 rounded">$1</mark>');
+                    }
+                    
+                    function escapeRegExp(string) {
+                        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    }
+                    
+                    function showSearchModal() {
+                        searchModal.classList.remove('hidden');
+                        gsap.fromTo('#search-modal-content', 
+                            { opacity: 0, y: 50 },
+                            { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+                        );
+                        gsap.fromTo('#search-modal-backdrop', 
+                            { opacity: 0 },
+                            { opacity: 1, duration: 0.3 }
+                        );
+                        document.body.style.overflow = 'hidden';
+                    }
+                    
+                    function closeSearchModal() {
+                        gsap.to('#search-modal-content', {
+                            opacity: 0,
+                            y: 50,
+                            duration: 0.3,
+                            ease: 'power2.in',
+                            onComplete: function() {
+                                searchModal.classList.add('hidden');
+                                document.body.style.overflow = '';
+                            }
+                        });
+                        gsap.to('#search-modal-backdrop', { opacity: 0, duration: 0.3 });
+                    }
+                    
+                    function performSearch(inputElement) {
+                        const query = inputElement.value;
+                        const results = search(query);
+                        showSearchModal();
+                        displayResults(results, query);
+                    }
+                    
+                    if (searchBtn) {
+                        searchBtn.addEventListener('click', function() {
+                            performSearch(searchInput);
+                        });
+                    }
+                    
+                    if (searchBtnMobile) {
+                        searchBtnMobile.addEventListener('click', function() {
+                            performSearch(searchInputMobile);
+                            const mobileMenu = document.getElementById('mobile-menu');
+                            if (mobileMenu) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                        });
+                    }
+                    
+                    if (searchInput) {
+                        searchInput.addEventListener('keypress', function(e) {
+                            if (e.key === 'Enter') {
+                                performSearch(searchInput);
+                            }
+                        });
+                    }
+                    
+                    if (searchInputMobile) {
+                        searchInputMobile.addEventListener('keypress', function(e) {
+                            if (e.key === 'Enter') {
+                                performSearch(searchInputMobile);
+                                const mobileMenu = document.getElementById('mobile-menu');
+                                if (mobileMenu) {
+                                    mobileMenu.classList.add('hidden');
+                                }
+                            }
+                        });
+                    }
+                    
+                    if (searchModalClose) {
+                        searchModalClose.addEventListener('click', closeSearchModal);
+                    }
+                    
+                    if (searchModalBackdrop) {
+                        searchModalBackdrop.addEventListener('click', closeSearchModal);
+                    }
+                    
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
+                            closeSearchModal();
+                        }
+                    });
+                }
+                
+                initSearch();
+
+                // ========== 图片懒加载 ==========
+                function initLazyLoading() {
+                    const lazyImages = document.querySelectorAll('.lazy-image');
+                    
+                    if ('IntersectionObserver' in window) {
+                        const imageObserver = new IntersectionObserver((entries, observer) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    const img = entry.target;
+                                    const container = img.closest('.lazy-container');
+                                    const placeholder = container.querySelector('.lazy-placeholder');
+                                    
+                                    img.onload = function() {
+                                        img.classList.add('loaded');
+                                        if (placeholder) {
+                                            placeholder.style.display = 'none';
+                                        }
+                                    };
+                                    
+                                    img.onerror = function() {
+                                        img.classList.add('error');
+                                        if (placeholder) {
+                                            placeholder.innerHTML = `
+                                                <div class="lazy-error">
+                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                    </svg>
+                                                    <span class="text-sm">图片加载失败</span>
+                                                </div>
+                                            `;
+                                        }
+                                    };
+                                    
+                                    img.src = img.getAttribute('data-src');
+                                    observer.unobserve(img);
+                                }
+                            });
+                        }, {
+                            rootMargin: '50px 0px',
+                            threshold: 0.01
+                        });
+                        
+                        lazyImages.forEach(img => {
+                            imageObserver.observe(img);
+                        });
+                    } else {
+                        lazyImages.forEach(img => {
+                            const container = img.closest('.lazy-container');
+                            const placeholder = container.querySelector('.lazy-placeholder');
+                            
+                            img.onload = function() {
+                                img.classList.add('loaded');
+                                if (placeholder) {
+                                    placeholder.style.display = 'none';
+                                }
+                            };
+                            
+                            img.onerror = function() {
+                                img.classList.add('error');
+                                if (placeholder) {
+                                    placeholder.innerHTML = `
+                                        <div class="lazy-error">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                            </svg>
+                                            <span class="text-sm">图片加载失败</span>
+                                        </div>
+                                    `;
+                                }
+                            };
+                            
+                            img.src = img.getAttribute('data-src');
+                        });
+                    }
+                }
+                
+                initLazyLoading();
 
                 // ========== 按钮微交互效�?==========
                 const buttons = document.querySelectorAll('button:not(#theme-toggle):not(#mobile-menu-btn)');
