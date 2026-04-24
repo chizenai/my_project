@@ -1,0 +1,91 @@
+{
+  "blogPosts": [
+    {
+      "id": "blog-1",
+      "category": "design",
+      "categoryLabel": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "date": "2026-04-15",
+      "tags": ["UI/UX", "设计系统"],
+      "title": {
+        "zh": "现代UI/UX设计流程的最佳实践",
+        "en": "Best Practices for Modern UI/UX Design Process"
+      },
+      "description": {
+        "zh": "深入探讨从用户研究到原型设计再到用户测试的完整设计流程，分享实用的工具和方法",
+        "en": "Deep dive into the complete design process from user research to prototyping to user testing, sharing practical tools and methods"
+      },
+      "imagePrompt": "modern ui ux design workflow black white minimal",
+      "content": {
+        "zh": "<h1>现代UI/UX设计流程的最佳实践</h1><p>在当今快速发展的数字时代，优秀的用户体验设计不仅仅是美观，更是产品成功的关键因素。本文将深入探讨现代UI/UX设计的完整流程。</p><h2>一、用户研究阶段</h2><p>在开始任何设计之前，我们需要明确产品的目标用户群体，包括用户画像、用户旅程地图、痛点分析等。</p><h2>二、定义与规划阶段</h2><p>基于用户研究，我们需要将模糊的需求转化为具体的问题陈述，并设定明确的设计原则来指导决策。</p><h2>总结</h2><p>现代UI/UX设计是一个持续迭代的过程，从用户研究开始，经过定义、设计、测试，不断循环优化。关键在于以用户为中心、数据驱动、快速迭代。</p>",
+        "en": "<h1>Best Practices for Modern UI/UX Design Process</h1><p>In today's rapidly evolving digital landscape, excellent user experience design is not just about aesthetics—it's a critical factor in product success. This article explores the complete modern UI/UX design process.</p><h2>1. User Research Phase</h2><p>Before any design begins, we need to identify the target user group, including user personas, user journey maps, and pain point analysis.</p><h2>2. Definition & Planning Phase</h2><p>Based on user research, we translate vague requirements into specific problem statements and set clear design principles to guide decisions.</p><h2>Summary</h2><p>Modern UI/UX design is an iterative process: starting with user research, going through definition, design, testing, and continuously optimizing. The keys are user-centricity, data-driven decisions, and rapid iteration.</p>"
+      }
+    },
+    {
+      "id": "blog-2",
+      "category": "tech",
+      "categoryLabel": {
+        "zh": "技术",
+        "en": "Technology"
+      },
+      "date": "2026-04-10",
+      "tags": ["前端", "设计系统"],
+      "title": {
+        "zh": "使用Tailwind CSS构建可扩展的设计系统",
+        "en": "Building Scalable Design Systems with Tailwind CSS"
+      },
+      "description": {
+        "zh": "如何利用Tailwind CSS的utility-first特性，配合自定义配置和插件，构建一套完整的企业级设计系统",
+        "en": "How to leverage Tailwind CSS's utility-first approach with custom configurations and plugins to build a complete enterprise-level design system"
+      },
+      "imagePrompt": "frontend development code black white minimal",
+      "content": {
+        "zh": "<h1>使用Tailwind CSS构建可扩展的设计系统</h1><p>Tailwind CSS 是一个功能类优先的 CSS 框架，它让我们能够快速构建自定义设计，而无需编写传统的 CSS。</p><h2>为什么选择 Tailwind CSS？</h2><p>Tailwind 提供了一套预定义的设计令牌（颜色、间距、字体大小等），确保整个项目的视觉一致性。通过 PurgeCSS，最终生成的 CSS 文件通常非常小。</p><h2>总结</h2><p>Tailwind CSS 不是银弹，但它是构建现代 Web 应用的强大工具。关键在于理解设计令牌、平衡抽象与灵活、利用生态系统。</p>",
+        "en": "<h1>Building Scalable Design Systems with Tailwind CSS</h1><p>Tailwind CSS is a utility-first CSS framework that allows us to rapidly build custom designs without writing traditional CSS.</p><h2>Why Tailwind CSS?</h2><p>Tailwind provides a set of predefined design tokens (colors, spacing, font sizes, etc.) ensuring visual consistency across the project. With PurgeCSS, the final CSS file is typically very small.</p><h2>Summary</h2><p>Tailwind CSS isn't a silver bullet, but it's a powerful tool for building modern web applications. The keys are understanding design tokens, balancing abstraction and flexibility, and leveraging the ecosystem.</p>"
+      }
+    },
+    {
+      "id": "blog-3",
+      "category": "industry",
+      "categoryLabel": {
+        "zh": "行业",
+        "en": "Industry"
+      },
+      "date": "2026-04-05",
+      "tags": ["趋势"],
+      "title": {
+        "zh": "2026年设计趋势预测与分析",
+        "en": "2026 Design Trends Prediction and Analysis"
+      },
+      "description": {
+        "zh": "从极简主义到动态排版，从微交互到AI辅助设计，深度解析即将影响设计界的十大趋势",
+        "en": "From minimalism to dynamic typography, from micro-interactions to AI-assisted design, an in-depth analysis of the top trends shaping the design world"
+      },
+      "imagePrompt": "design trends 2026 abstract black white",
+      "content": {
+        "zh": "<h1>2026年设计趋势预测与分析</h1><p>设计趋势总是在不断演变，反映着技术进步、社会变革和用户期望的变化。</p><h2>一、极简主义 2.0</h2><p>极简主义并没有消失，而是在进化。新的极简主义更加注重有意图的留白和微妙的层次感。</p><h2>二、AI 辅助设计</h2><p>AI 不会取代设计师，但会改变设计师的工作方式：生成多个方案供设计师选择、自动化重复性任务、数据分析提供洞察。</p><h2>总结</h2><p>2026 年的设计趋势可以归纳为几个核心主题：技术融合、用户至上、效率优先、体验细化。</p>",
+        "en": "<h1>2026 Design Trends Prediction and Analysis</h1><p>Design trends are constantly evolving, reflecting technological advances, social changes, and shifting user expectations.</p><h2>1. Minimalism 2.0</h2><p>Minimalism hasn't disappeared—it's evolving. The new minimalism focuses more on intentional white space and subtle layering.</p><h2>2. AI-Assisted Design</h2><p>AI won't replace designers, but it will change how designers work: generating multiple options, automating repetitive tasks, and providing insights through data analysis.</p><h2>Summary</h2><p>2026 design trends can be distilled into core themes: technology integration, user-centricity, efficiency-first, and experience refinement.</p>"
+      }
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": { "zh": "全部", "en": "All" } },
+    { "id": "design", "label": { "zh": "设计", "en": "Design" } },
+    { "id": "tech", "label": { "zh": "技术", "en": "Technology" } },
+    { "id": "industry", "label": { "zh": "行业", "en": "Industry" } }
+  ],
+  "tags": [
+    { "id": "all", "label": { "zh": "全部", "en": "All" } },
+    { "id": "UI/UX", "label": { "zh": "UI/UX", "en": "UI/UX" } },
+    { "id": "前端", "label": { "zh": "前端", "en": "Frontend" } },
+    { "id": "设计系统", "label": { "zh": "设计系统", "en": "Design System" } },
+    { "id": "趋势", "label": { "zh": "趋势", "en": "Trends" } }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-24",
+    "author": "Portfolio Admin"
+  }
+}

@@ -595,12 +595,24 @@
             </div>
             <div class="flex items-center space-x-4">
                 <div class="relative hidden md:block">
-                    <input type="text" id="search-input" placeholder="搜索..." class="w-48 px-4 py-2 pr-10 bg-white/10 dark:bg-dark-card/50 border border-gray-medium dark:border-dark-border rounded-full text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 backdrop-blur-sm">
+                    <input type="text" id="search-input" placeholder="搜索..." class="w-48 px-4 py-2 pr-10 bg-white/10 dark:bg-dark-card/50 border border-gray-medium dark:border-dark-border rounded-full text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 backdrop-blur-sm" data-i18n-placeholder="search.placeholder">
                     <button id="search-btn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-dark dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                     </button>
+                </div>
+                <div class="relative">
+                    <button id="lang-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-light dark:hover:bg-dark-card transition-colors duration-300 text-black dark:text-white flex items-center gap-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                        <span id="lang-current" class="text-sm font-medium">中文</span>
+                    </button>
+                    <div id="lang-dropdown" class="hidden absolute right-0 top-full mt-2 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border rounded-lg shadow-lg overflow-hidden z-50 min-w-32">
+                        <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-gray-light dark:hover:bg-dark-border text-black dark:text-white transition-colors" data-lang="zh">中文</button>
+                        <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-gray-light dark:hover:bg-dark-border text-black dark:text-white transition-colors" data-lang="en">English</button>
+                    </div>
                 </div>
                 <button id="theme-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-light dark:hover:bg-dark-card transition-colors duration-300 text-black dark:text-white">
                     <svg id="sun-icon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1515,6 +1527,1282 @@
 
     <!-- JavaScript -->
     <script>
+        const AppConfig = {
+            API_BASE_URL: '',
+            USE_LOCAL_STORAGE: true,
+            DATA_PATH: 'data/',
+            DEFAULT_LANGUAGE: 'zh',
+            SUPPORTED_LANGUAGES: ['zh', 'en']
+        };
+
+        const I18nManager = {
+            currentLang: AppConfig.DEFAULT_LANGUAGE,
+            translations: {},
+            isLoading: false,
+
+            async init() {
+                const savedLang = localStorage.getItem('preferredLanguage');
+                if (savedLang && AppConfig.SUPPORTED_LANGUAGES.includes(savedLang)) {
+                    this.currentLang = savedLang;
+                } else {
+                    const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
+                    if (AppConfig.SUPPORTED_LANGUAGES.includes(browserLang)) {
+                        this.currentLang = browserLang;
+                    }
+                }
+                await this.loadTranslations(this.currentLang);
+                return this.currentLang;
+            },
+
+            async loadTranslations(lang) {
+                if (this.translations[lang]) {
+                    return this.translations[lang];
+                }
+
+                this.isLoading = true;
+                try {
+                    const response = await fetch(`${AppConfig.DATA_PATH}i18n/${lang}.json`);
+                    if (response.ok) {
+                        this.translations[lang] = await response.json();
+                    } else {
+                        console.warn(`Failed to load translations for ${lang}`);
+                    }
+                } catch (error) {
+                    console.error(`Error loading translations:`, error);
+                }
+                this.isLoading = false;
+                return this.translations[lang];
+            },
+
+            t(key) {
+                if (!this.translations[this.currentLang]) return key;
+                
+                const keys = key.split('.');
+                let value = this.translations[this.currentLang];
+                
+                for (const k of keys) {
+                    if (value && typeof value === 'object' && k in value) {
+                        value = value[k];
+                    } else {
+                        return key;
+                    }
+                }
+                
+                return value;
+            },
+
+            getTranslation(key, lang = this.currentLang) {
+                if (typeof key === 'object') {
+                    return key[lang] || key['zh'] || key['en'] || '';
+                }
+                return this.t(key);
+            },
+
+            async switchLanguage(lang) {
+                if (!AppConfig.SUPPORTED_LANGUAGES.includes(lang)) {
+                    console.error(`Language ${lang} is not supported`);
+                    return false;
+                }
+
+                if (lang === this.currentLang) {
+                    return true;
+                }
+
+                await this.loadTranslations(lang);
+                this.currentLang = lang;
+                localStorage.setItem('preferredLanguage', lang);
+                document.documentElement.lang = this.t('htmlLang');
+                
+                this.updateUI();
+                return true;
+            },
+
+            updateUI() {
+                const html = document.documentElement;
+                html.lang = this.t('htmlLang');
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    const text = this.t(key);
+                    if (text && text !== key) {
+                        el.textContent = text;
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    const text = this.t(key);
+                    if (text && text !== key) {
+                        el.placeholder = text;
+                    }
+                });
+
+                const langCurrent = document.getElementById('lang-current');
+                if (langCurrent) {
+                    langCurrent.textContent = this.t(`languageSwitcher.${this.currentLang}`);
+                }
+
+                if (window.DataManager && window.DataManager.isLoaded) {
+                    window.Renderer.renderAll();
+                }
+            }
+        };
+
+        const DataManager = {
+            portfolioData: null,
+            blogData: null,
+            timelineData: null,
+            skillsData: null,
+            isLoaded: false,
+            loadPromises: {},
+
+            async loadAll() {
+                if (this.isLoaded) {
+                    return true;
+                }
+
+                try {
+                    const results = await Promise.all([
+                        this.loadPortfolio(),
+                        this.loadBlog(),
+                        this.loadTimeline(),
+                        this.loadSkills()
+                    ]);
+
+                    this.isLoaded = results.every(r => r !== null);
+                    return this.isLoaded;
+                } catch (error) {
+                    console.error('Error loading data:', error);
+                    return false;
+                }
+            },
+
+            async loadPortfolio() {
+                if (this.portfolioData) return this.portfolioData;
+                
+                if (this.loadPromises.portfolio) {
+                    return this.loadPromises.portfolio;
+                }
+
+                this.loadPromises.portfolio = this.fetchData('portfolio.json');
+                this.portfolioData = await this.loadPromises.portfolio;
+                return this.portfolioData;
+            },
+
+            async loadBlog() {
+                if (this.blogData) return this.blogData;
+                
+                if (this.loadPromises.blog) {
+                    return this.loadPromises.blog;
+                }
+
+                this.loadPromises.blog = this.fetchData('blog.json');
+                this.blogData = await this.loadPromises.blog;
+                return this.blogData;
+            },
+
+            async loadTimeline() {
+                if (this.timelineData) return this.timelineData;
+                
+                if (this.loadPromises.timeline) {
+                    return this.loadPromises.timeline;
+                }
+
+                this.loadPromises.timeline = this.fetchData('timeline.json');
+                this.timelineData = await this.loadPromises.timeline;
+                return this.timelineData;
+            },
+
+            async loadSkills() {
+                if (this.skillsData) return this.skillsData;
+                
+                if (this.loadPromises.skills) {
+                    return this.loadPromises.skills;
+                }
+
+                this.loadPromises.skills = this.fetchData('skills.json');
+                this.skillsData = await this.loadPromises.skills;
+                return this.skillsData;
+            },
+
+            async fetchData(filename) {
+                try {
+                    const response = await fetch(`${AppConfig.DATA_PATH}${filename}`);
+                    if (response.ok) {
+                        const data = await response.json();
+                        console.log(`Loaded ${filename} successfully`);
+                        return data;
+                    } else {
+                        console.warn(`Failed to load ${filename}: ${response.status}`);
+                        return null;
+                    }
+                } catch (error) {
+                    console.error(`Error fetching ${filename}:`, error);
+                    return null;
+                }
+            },
+
+            getPortfolioItem(id) {
+                if (!this.portfolioData) return null;
+                return this.portfolioData.portfolio.find(item => item.id === id);
+            },
+
+            getBlogPost(id) {
+                if (!this.blogData) return null;
+                return this.blogData.blogPosts.find(post => post.id === id);
+            },
+
+            getLocalizedPortfolio(item) {
+                const lang = I18nManager.currentLang;
+                return {
+                    ...item,
+                    title: I18nManager.getTranslation(item.title),
+                    description: I18nManager.getTranslation(item.description),
+                    categoryLabel: I18nManager.getTranslation(item.categoryLabel),
+                    details: I18nManager.getTranslation(item.details)
+                };
+            },
+
+            getLocalizedBlogPost(post) {
+                const lang = I18nManager.currentLang;
+                return {
+                    ...post,
+                    title: I18nManager.getTranslation(post.title),
+                    description: I18nManager.getTranslation(post.description),
+                    categoryLabel: I18nManager.getTranslation(post.categoryLabel),
+                    content: I18nManager.getTranslation(post.content)
+                };
+            },
+
+            getLocalizedTimelineItem(item) {
+                const lang = I18nManager.currentLang;
+                return {
+                    ...item,
+                    typeLabel: I18nManager.getTranslation(item.typeLabel),
+                    title: I18nManager.getTranslation(item.title),
+                    company: I18nManager.getTranslation(item.company),
+                    period: I18nManager.getTranslation(item.period),
+                    details: item.details ? {
+                        responsibilities: item.details.responsibilities ? I18nManager.getTranslation(item.details.responsibilities) : [],
+                        projects: item.details.projects ? I18nManager.getTranslation(item.details.projects) : [],
+                        courses: item.details.courses ? I18nManager.getTranslation(item.details.courses) : [],
+                        achievements: item.details.achievements ? I18nManager.getTranslation(item.details.achievements) : [],
+                        overview: item.details.overview ? I18nManager.getTranslation(item.details.overview) : [],
+                        learnings: item.details.learnings ? I18nManager.getTranslation(item.details.learnings) : []
+                    } : null
+                };
+            }
+        };
+
+        window.DataManager = DataManager;
+
+        const Renderer = {
+            imageBaseUrl: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image',
+
+            getImageUrl(prompt) {
+                const encodedPrompt = encodeURIComponent(prompt);
+                return `${this.imageBaseUrl}?prompt=${encodedPrompt}&image_size=square_hd`;
+            },
+
+            renderAll() {
+                this.renderPortfolio();
+                this.renderBlog();
+                this.renderTimeline();
+                this.renderSkills();
+                this.renderAbout();
+                this.renderContact();
+                this.renderFooter();
+                this.renderNavigation();
+            },
+
+            renderNavigation() {
+                const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+                const navMap = {
+                    'hero': 'navigation.home',
+                    'portfolio': 'navigation.portfolio',
+                    'blog': 'navigation.blog',
+                    'timeline': 'navigation.timeline',
+                    'skills': 'navigation.skills',
+                    'about': 'navigation.about',
+                    'contact': 'navigation.contact'
+                };
+
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href) {
+                        const section = href.replace('#', '');
+                        if (navMap[section]) {
+                            link.textContent = I18nManager.t(navMap[section]);
+                        }
+                    }
+                });
+            },
+
+            renderPortfolio() {
+                const container = document.querySelector('#portfolio .grid.grid-cols-1');
+                const filterContainer = document.querySelector('#portfolio .flex.flex-wrap.justify-center.gap-4');
+                
+                if (!container || !DataManager.portfolioData) return;
+
+                const lang = I18nManager.currentLang;
+                const portfolio = DataManager.portfolioData.portfolio;
+                const categories = DataManager.portfolioData.categories;
+
+                if (filterContainer && categories) {
+                    filterContainer.innerHTML = categories.map(cat => `
+                        <button class="filter-btn px-6 py-2 border ${cat.id === 'all' ? 'border-black dark:border-white text-black dark:text-white' : 'border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted'} hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300" data-category="${cat.id}">
+                            ${I18nManager.getTranslation(cat.label)}
+                        </button>
+                    `).join('');
+                }
+
+                container.innerHTML = portfolio.map(item => {
+                    const localized = DataManager.getLocalizedPortfolio(item);
+                    return `
+                        <div class="portfolio-card perspective-1000" data-category="${item.category}" data-id="${item.id}">
+                            <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
+                                <div class="h-64 bg-gray-medium overflow-hidden">
+                                    <div class="lazy-container">
+                                        <div class="lazy-placeholder lazy-loading">
+                                            <div class="lazy-spinner"></div>
+                                        </div>
+                                        <img data-src="${this.getImageUrl(item.imagePrompt)}" alt="${localized.title}" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2 text-black dark:text-white">${localized.title}</h3>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">${localized.description}</p>
+                                    <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">${localized.categoryLabel}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                this.reinitializePortfolioFilters();
+            },
+
+            renderBlog() {
+                const container = document.getElementById('blog-list');
+                if (!container || !DataManager.blogData) return;
+
+                const lang = I18nManager.currentLang;
+                const posts = DataManager.blogData.blogPosts;
+                const categories = DataManager.blogData.categories;
+                const tags = DataManager.blogData.tags;
+
+                const categoryContainer = document.querySelector('#blog .blog-category-btn').parentElement;
+                const tagContainer = document.querySelector('#blog .blog-tag-btn').parentElement;
+
+                if (categoryContainer && categories) {
+                    categoryContainer.innerHTML = `
+                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted" data-i18n="blog.category">${I18nManager.t('blog.category')}</span>
+                        ${categories.map(cat => `
+                            <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light ${cat.id === 'all' ? 'active' : ''}" data-category="${cat.id}">
+                                ${I18nManager.getTranslation(cat.label)}
+                            </button>
+                        `).join('')}
+                    `;
+                }
+
+                if (tagContainer && tags) {
+                    tagContainer.innerHTML = `
+                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted" data-i18n="blog.tag">${I18nManager.t('blog.tag')}</span>
+                        ${tags.map(tag => `
+                            <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light ${tag.id === 'all' ? 'active' : ''}" data-tag="${tag.id}">
+                                ${I18nManager.getTranslation(tag.label)}
+                            </button>
+                        `).join('')}
+                    `;
+                }
+
+                container.innerHTML = posts.map(post => {
+                    const localized = DataManager.getLocalizedBlogPost(post);
+                    return `
+                        <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="${post.category}" data-tags="${post.tags.join(',')}" data-id="${post.id}">
+                            <div class="h-48 bg-gray-medium overflow-hidden">
+                                <div class="lazy-container">
+                                    <div class="lazy-placeholder lazy-loading">
+                                        <div class="lazy-spinner"></div>
+                                    </div>
+                                    <img data-src="${this.getImageUrl(post.imagePrompt)}" alt="${localized.title}" class="lazy-image transition-transform duration-500 hover:scale-105">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">${localized.categoryLabel}</span>
+                                    <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">${post.date}</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">${localized.title}</h3>
+                                <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">${localized.description}</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${post.tags.map(tag => `<span class="text-xs text-gray-dark dark:text-dark-text-muted">#${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                this.reinitializeBlogFilters();
+            },
+
+            renderTimeline() {
+                const container = document.querySelector('#timeline .space-y-0');
+                if (!container || !DataManager.timelineData) return;
+
+                const lang = I18nManager.currentLang;
+                const items = DataManager.timelineData.timelineItems;
+
+                container.innerHTML = items.map(item => {
+                    const localized = DataManager.getLocalizedTimelineItem(item);
+                    return `
+                        <div class="timeline-item animated-text" data-expandable="${item.isExpandable}" data-id="${item.id}">
+                            <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">${localized.typeLabel}</span>
+                                        <h3 class="text-xl font-bold text-black dark:text-white">${localized.title}</h3>
+                                        <p class="text-gray-dark dark:text-dark-text-muted font-light">${localized.company}</p>
+                                        <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">${localized.period}</p>
+                                    </div>
+                                    ${item.isExpandable ? `
+                                    <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            ${item.isExpandable && localized.details ? `
+                            <div class="timeline-content hidden pl-4 pb-4">
+                                <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
+                                    ${localized.details.responsibilities && localized.details.responsibilities.length > 0 ? `
+                                    <h4 class="font-bold mb-3 text-black dark:text-white" data-i18n="timeline.details.responsibilities">${I18nManager.t('timeline.details.responsibilities')}</h4>
+                                    <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                        ${localized.details.responsibilities.map(r => `<li>${r}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                    ${localized.details.projects && localized.details.projects.length > 0 ? `
+                                    <h4 class="font-bold mt-6 mb-3 text-black dark:text-white" data-i18n="timeline.details.projects">${I18nManager.t('timeline.details.projects')}</h4>
+                                    <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                        ${localized.details.projects.map(p => `<li>${p}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                    ${localized.details.courses && localized.details.courses.length > 0 ? `
+                                    <h4 class="font-bold mb-3 text-black dark:text-white" data-i18n="timeline.details.courses">${I18nManager.t('timeline.details.courses')}</h4>
+                                    <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                        ${localized.details.courses.map(c => `<li>${c}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                    ${localized.details.achievements && localized.details.achievements.length > 0 ? `
+                                    <h4 class="font-bold mt-6 mb-3 text-black dark:text-white" data-i18n="timeline.details.achievements">${I18nManager.t('timeline.details.achievements')}</h4>
+                                    <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                        ${localized.details.achievements.map(a => `<li>${a}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                    ${localized.details.overview && localized.details.overview.length > 0 ? `
+                                    <h4 class="font-bold mb-3 text-black dark:text-white" data-i18n="timeline.details.overview">${I18nManager.t('timeline.details.overview')}</h4>
+                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">${localized.details.overview.join('')}</p>
+                                    ` : ''}
+                                    ${localized.details.learnings && localized.details.learnings.length > 0 ? `
+                                    <h4 class="font-bold mt-6 mb-3 text-black dark:text-white" data-i18n="timeline.details.learnings">${I18nManager.t('timeline.details.learnings')}</h4>
+                                    <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
+                                        ${localized.details.learnings.map(l => `<li>${l}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                this.reinitializeTimelineExpand();
+            },
+
+            renderSkills() {
+                if (!DataManager.skillsData) return;
+
+                const skillBars = DataManager.skillsData.skillBars;
+                const lang = I18nManager.currentLang;
+
+                const designSkillsContainer = document.querySelector('#skills .skill-bars-design');
+                const devSkillsContainer = document.querySelector('#skills .skill-bars-dev');
+
+                if (skillBars.designSkills && designSkillsContainer) {
+                    designSkillsContainer.innerHTML = `
+                        <h4 class="text-lg font-semibold mb-4 text-black dark:text-white" data-i18n="skills.categories.design">${I18nManager.t('skills.categories.design')}</h4>
+                        <div class="space-y-4">
+                            ${skillBars.designSkills.map(skill => `
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">${I18nManager.getTranslation(skill.name)}</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">${skill.level}%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="${skill.level}"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                if (skillBars.developmentSkills && devSkillsContainer) {
+                    devSkillsContainer.innerHTML = `
+                        <h4 class="text-lg font-semibold mb-4 text-black dark:text-white" data-i18n="skills.categories.development">${I18nManager.t('skills.categories.development')}</h4>
+                        <div class="space-y-4">
+                            ${skillBars.developmentSkills.map(skill => `
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-black dark:text-white">${I18nManager.getTranslation(skill.name)}</span>
+                                        <span class="text-gray-dark dark:text-dark-text-muted">${skill.level}%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-skill="${skill.level}"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                const toolsContainer = document.querySelector('#skills .grid.grid-cols-2');
+                if (DataManager.skillsData.tools && toolsContainer) {
+                    toolsContainer.innerHTML = DataManager.skillsData.tools.map(tool => `
+                        <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
+                                    <span class="text-xs font-bold text-black dark:text-white">${tool.shortcut}</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-black dark:text-white">${tool.name}</p>
+                                    <p class="text-xs text-gray-dark dark:text-dark-text-muted">${I18nManager.getTranslation(tool.proficiency)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+
+            renderAbout() {
+                const introParagraphs = document.querySelectorAll('#about .animated-text.text-lg');
+                const skillsTitle = document.querySelector('#about h3.animated-text');
+                const skillsList = document.querySelector('#about .flex.flex-wrap');
+
+                const intro = I18nManager.t('about.intro');
+                if (intro && introParagraphs.length >= 2) {
+                    if (Array.isArray(intro)) {
+                        introParagraphs[0].textContent = intro[0];
+                        introParagraphs[1].textContent = intro[1];
+                    }
+                }
+
+                if (skillsTitle) {
+                    skillsTitle.textContent = I18nManager.t('about.skills.title');
+                }
+
+                const skills = I18nManager.t('about.skills.list');
+                if (skills && skillsList && Array.isArray(skills)) {
+                    skillsList.innerHTML = skills.map(skill => `
+                        <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">${skill}</span>
+                    `).join('');
+                }
+            },
+
+            renderContact() {
+                const formLabels = document.querySelectorAll('#contact-form label');
+                const submitBtn = document.querySelector('#contact-form button[type="submit"]');
+                const locationSpan = document.querySelector('#contact .text-black.dark\\:text-white:last-child');
+
+                formLabels.forEach(label => {
+                    const forAttr = label.getAttribute('for');
+                    if (forAttr === 'name') {
+                        label.textContent = I18nManager.t('contact.form.name');
+                    } else if (forAttr === 'email') {
+                        label.textContent = I18nManager.t('contact.form.email');
+                    } else if (forAttr === 'message') {
+                        label.textContent = I18nManager.t('contact.form.message');
+                    }
+                });
+
+                if (submitBtn) {
+                    submitBtn.textContent = I18nManager.t('contact.form.submit');
+                }
+
+                if (locationSpan) {
+                    locationSpan.textContent = I18nManager.t('contact.contactInfo.location');
+                }
+            },
+
+            renderFooter() {
+                const copyright = document.querySelector('footer p.text-sm');
+                const socialLinks = document.querySelectorAll('footer a.nav-link');
+
+                if (copyright) {
+                    copyright.textContent = I18nManager.t('footer.copyright');
+                }
+
+                socialLinks.forEach(link => {
+                    const text = link.textContent.trim();
+                    const socialMap = {
+                        '微博': 'footer.social.weibo',
+                        '微信': 'footer.social.wechat',
+                        'LinkedIn': 'footer.social.linkedin',
+                        'Dribbble': 'footer.social.dribbble'
+                    };
+                    
+                    for (const [key, i18nKey] of Object.entries(socialMap)) {
+                        if (text.includes(key) || text === I18nManager.t(i18nKey)) {
+                            link.textContent = I18nManager.t(i18nKey);
+                            break;
+                        }
+                    }
+                });
+            },
+
+            reinitializePortfolioFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        filterBtns.forEach(b => {
+                            b.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+                            b.classList.add('border-gray-medium', 'dark:border-dark-border', 'text-gray-dark', 'dark:text-dark-text-muted');
+                        });
+                        this.classList.remove('border-gray-medium', 'dark:border-dark-border', 'text-gray-dark', 'dark:text-dark-text-muted');
+                        this.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+
+                        const category = this.getAttribute('data-category');
+
+                        portfolioCards.forEach(card => {
+                            const cardCategory = card.getAttribute('data-category');
+                            if (category === 'all' || cardCategory === category) {
+                                gsap.to(card, {
+                                    opacity: 1,
+                                    scale: 1,
+                                    duration: 0.5,
+                                    ease: "power2.out",
+                                    onComplete: function() {
+                                        card.style.display = 'block';
+                                    }
+                                });
+                            } else {
+                                gsap.to(card, {
+                                    opacity: 0,
+                                    scale: 0.8,
+                                    duration: 0.5,
+                                    ease: "power2.in",
+                                    onComplete: function() {
+                                        card.style.display = 'none';
+                                    }
+                                });
+                            }
+                        });
+                    });
+                });
+
+                portfolioCards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = DataManager.getPortfolioItem(id);
+                        if (item) {
+                            window.openProjectModal(item);
+                        }
+                    });
+                });
+            },
+
+            reinitializeBlogFilters() {
+                let selectedCategory = 'all';
+                let selectedTag = 'all';
+
+                document.querySelectorAll('.blog-category-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectedCategory = this.getAttribute('data-category');
+
+                        document.querySelectorAll('.blog-category-btn').forEach(b => {
+                            b.classList.remove('active');
+                        });
+                        this.classList.add('active');
+
+                        filterBlogPosts();
+                    });
+                });
+
+                document.querySelectorAll('.blog-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectedTag = this.getAttribute('data-tag');
+
+                        document.querySelectorAll('.blog-tag-btn').forEach(b => {
+                            b.classList.remove('active');
+                        });
+                        this.classList.add('active');
+
+                        filterBlogPosts();
+                    });
+                });
+
+                function filterBlogPosts() {
+                    const blogCards = document.querySelectorAll('.blog-card');
+
+                    blogCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        const cardTags = card.getAttribute('data-tags').split(',');
+
+                        const matchesCategory = selectedCategory === 'all' || cardCategory === selectedCategory;
+                        const matchesTag = selectedTag === 'all' || cardTags.includes(selectedTag);
+
+                        if (matchesCategory && matchesTag) {
+                            gsap.to(card, {
+                                opacity: 1,
+                                scale: 1,
+                                duration: 0.5,
+                                ease: 'power2.out',
+                                onComplete: function() {
+                                    card.style.display = 'block';
+                                }
+                            });
+                        } else {
+                            gsap.to(card, {
+                                opacity: 0,
+                                scale: 0.8,
+                                duration: 0.5,
+                                ease: 'power2.in',
+                                onComplete: function() {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                }
+
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const post = DataManager.getBlogPost(id);
+                        if (post) {
+                            window.openBlogModal(post);
+                        }
+                    });
+                });
+            },
+
+            reinitializeTimelineExpand() {
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    const header = item.querySelector('.timeline-header');
+                    const content = item.querySelector('.timeline-content');
+                    const expandBtn = item.querySelector('.timeline-expand-btn');
+
+                    if (header && content && item.getAttribute('data-expandable') === 'true') {
+                        header.addEventListener('click', function() {
+                            const isExpanded = !content.classList.contains('hidden');
+
+                            if (isExpanded) {
+                                gsap.to(content, {
+                                    height: 0,
+                                    opacity: 0,
+                                    duration: 0.3,
+                                    ease: 'power2.in',
+                                    onComplete: function() {
+                                        content.classList.add('hidden');
+                                        content.style.height = '';
+                                    }
+                                });
+                                gsap.to(expandBtn, { rotation: 0, duration: 0.3 });
+                            } else {
+                                content.classList.remove('hidden');
+                                const targetHeight = content.scrollHeight;
+                                gsap.fromTo(content,
+                                    { height: 0, opacity: 0 },
+                                    { height: targetHeight, opacity: 1, duration: 0.4, ease: 'power2.out' }
+                                );
+                                gsap.to(expandBtn, { rotation: 180, duration: 0.3 });
+                            }
+                        });
+                    }
+                });
+            }
+        };
+
+        window.Renderer = Renderer;
+
+        const FormManager = {
+            contactForm: null,
+            isSubmitting: false,
+
+            init() {
+                this.contactForm = document.getElementById('contact-form');
+                if (this.contactForm) {
+                    this.contactForm.addEventListener('submit', (e) => this.handleSubmit(e));
+                }
+            },
+
+            validateField(field, value) {
+                const errors = [];
+
+                switch (field) {
+                    case 'name':
+                        if (!value || value.trim() === '') {
+                            errors.push(I18nManager.t('contact.form.errors.nameRequired'));
+                        }
+                        break;
+                    case 'email':
+                        if (!value || value.trim() === '') {
+                            errors.push(I18nManager.t('contact.form.errors.emailRequired'));
+                        } else {
+                            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                            if (!emailRegex.test(value)) {
+                                errors.push(I18nManager.t('contact.form.errors.emailInvalid'));
+                            }
+                        }
+                        break;
+                    case 'message':
+                        if (!value || value.trim() === '') {
+                            errors.push(I18nManager.t('contact.form.errors.messageRequired'));
+                        } else if (value.trim().length < 10) {
+                            errors.push(I18nManager.t('contact.form.errors.messageTooShort'));
+                        }
+                        break;
+                }
+
+                return errors;
+            },
+
+            validateForm(formData) {
+                const errors = {};
+                let isValid = true;
+
+                ['name', 'email', 'message'].forEach(field => {
+                    const fieldErrors = this.validateField(field, formData[field]);
+                    if (fieldErrors.length > 0) {
+                        errors[field] = fieldErrors;
+                        isValid = false;
+                    }
+                });
+
+                return { isValid, errors };
+            },
+
+            showFieldError(fieldId, errors) {
+                const field = document.getElementById(fieldId);
+                if (!field) return;
+
+                const existingError = field.nextElementSibling;
+                if (existingError && existingError.classList.contains('form-error')) {
+                    existingError.remove();
+                }
+
+                if (errors && errors.length > 0) {
+                    field.classList.add('border-red-500');
+                    field.classList.remove('border-gray-medium', 'dark:border-dark-border');
+
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'form-error text-red-500 text-sm mt-1';
+                    errorDiv.innerHTML = errors.map(err => `<p>${err}</p>`).join('');
+                    field.parentNode.insertBefore(errorDiv, field.nextSibling);
+                } else {
+                    field.classList.remove('border-red-500');
+                    field.classList.add('border-gray-medium', 'dark:border-dark-border');
+                }
+            },
+
+            clearAllErrors() {
+                const errorElements = document.querySelectorAll('.form-error');
+                errorElements.forEach(el => el.remove());
+
+                const formFields = this.contactForm.querySelectorAll('input, textarea');
+                formFields.forEach(field => {
+                    field.classList.remove('border-red-500');
+                    field.classList.add('border-gray-medium', 'dark:border-dark-border');
+                });
+            },
+
+            async handleSubmit(e) {
+                e.preventDefault();
+
+                if (this.isSubmitting) return;
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    message: document.getElementById('message').value,
+                    timestamp: new Date().toISOString(),
+                    language: I18nManager.currentLang
+                };
+
+                this.clearAllErrors();
+
+                const validation = this.validateForm(formData);
+
+                if (!validation.isValid) {
+                    Object.keys(validation.errors).forEach(field => {
+                        this.showFieldError(field, validation.errors[field]);
+                    });
+                    return;
+                }
+
+                this.isSubmitting = true;
+                const submitBtn = this.contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+
+                submitBtn.textContent = I18nManager.t('contact.form.sending');
+                submitBtn.disabled = true;
+
+                try {
+                    const result = await this.submitForm(formData);
+
+                    if (result.success) {
+                        submitBtn.textContent = I18nManager.t('contact.form.success');
+                        submitBtn.classList.add('bg-green-600');
+
+                        this.showSuccessMessage();
+
+                        setTimeout(() => {
+                            submitBtn.textContent = originalText;
+                            submitBtn.classList.remove('bg-green-600');
+                            submitBtn.disabled = false;
+                            this.contactForm.reset();
+                        }, 3000);
+                    } else {
+                        throw new Error(result.error || 'Submission failed');
+                    }
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    this.showErrorMessage(error.message);
+
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                } finally {
+                    this.isSubmitting = false;
+                }
+            },
+
+            async submitForm(formData) {
+                const apiUrl = I18nManager.t('api.endpoints.contact');
+
+                if (AppConfig.API_BASE_URL) {
+                    try {
+                        const response = await fetch(`${AppConfig.API_BASE_URL}${apiUrl}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(formData)
+                        });
+
+                        if (response.ok) {
+                            return await response.json();
+                        } else {
+                            throw new Error(`Server responded with ${response.status}`);
+                        }
+                    } catch (error) {
+                        console.warn('API submission failed, using fallback:', error);
+                    }
+                }
+
+                return this.fallbackStorage(formData);
+            },
+
+            fallbackStorage(formData) {
+                try {
+                    const key = 'contact_submissions';
+                    const submissions = JSON.parse(localStorage.getItem(key) || '[]');
+                    submissions.push({
+                        ...formData,
+                        id: Date.now().toString(),
+                        read: false
+                    });
+                    localStorage.setItem(key, JSON.stringify(submissions));
+
+                    console.log('Contact form saved to localStorage:', formData);
+
+                    return {
+                        success: true,
+                        message: 'Saved locally',
+                        id: submissions[submissions.length - 1].id
+                    };
+                } catch (error) {
+                    console.error('Failed to save to localStorage:', error);
+                    return {
+                        success: false,
+                        error: I18nManager.t('contact.form.errors.storageFull')
+                    };
+                }
+            },
+
+            showSuccessMessage() {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2';
+                successDiv.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>${I18nManager.t('contact.form.success')}</span>
+                `;
+                document.body.appendChild(successDiv);
+
+                gsap.fromTo(successDiv,
+                    { opacity: 0, y: -20 },
+                    { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+                );
+
+                setTimeout(() => {
+                    gsap.to(successDiv, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.3,
+                        ease: 'power2.in',
+                        onComplete: () => {
+                            successDiv.remove();
+                        }
+                    });
+                }, 3000);
+            },
+
+            showErrorMessage(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2';
+                errorDiv.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <span>${message || I18nManager.t('contact.form.errors.submissionFailed')}</span>
+                `;
+                document.body.appendChild(errorDiv);
+
+                gsap.fromTo(errorDiv,
+                    { opacity: 0, y: -20 },
+                    { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+                );
+
+                setTimeout(() => {
+                    gsap.to(errorDiv, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.3,
+                        ease: 'power2.in',
+                        onComplete: () => {
+                            errorDiv.remove();
+                        }
+                    });
+                }, 5000);
+            },
+
+            getSubmissions() {
+                try {
+                    return JSON.parse(localStorage.getItem('contact_submissions') || '[]');
+                } catch (error) {
+                    console.error('Failed to get submissions:', error);
+                    return [];
+                }
+            },
+
+            clearSubmissions() {
+                localStorage.removeItem('contact_submissions');
+            }
+        };
+
+        window.FormManager = FormManager;
+
+        function openProjectModal(item) {
+            const projectModal = document.getElementById('project-modal');
+            const modalClose = document.getElementById('modal-close');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalImage = document.querySelector('#modal-image img');
+            const modalCategory = document.getElementById('modal-category');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalDetails = document.getElementById('modal-details');
+
+            const localized = DataManager.getLocalizedPortfolio(item);
+
+            const modalContainer = modalImage.closest('.modal-image-container');
+            const modalPlaceholder = modalContainer.querySelector('.modal-image-placeholder');
+
+            modalImage.classList.remove('loaded', 'error');
+            modalImage.style.opacity = '0';
+            modalPlaceholder.style.display = 'flex';
+            modalPlaceholder.innerHTML = `
+                <div class="modal-image-loading">
+                    <div class="lazy-spinner"></div>
+                </div>
+            `;
+
+            modalImage.onload = function() {
+                modalImage.classList.add('loaded');
+                modalImage.style.opacity = '1';
+                modalPlaceholder.style.display = 'none';
+            };
+
+            modalImage.onerror = function() {
+                modalImage.classList.add('error');
+                modalPlaceholder.innerHTML = `
+                    <div class="lazy-error">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-sm">${I18nManager.t('loading.imageError')}</span>
+                    </div>
+                `;
+            };
+
+            modalImage.src = Renderer.getImageUrl(item.imagePrompt);
+            modalCategory.textContent = localized.categoryLabel;
+            modalTitle.textContent = localized.title;
+            modalDescription.textContent = localized.description;
+
+            modalDetails.innerHTML = '';
+            localized.details.forEach(detail => {
+                const p = document.createElement('p');
+                p.textContent = detail;
+                modalDetails.appendChild(p);
+            });
+
+            projectModal.classList.remove('hidden');
+            gsap.fromTo('#modal-content',
+                { opacity: 0, scale: 0.9, y: 20 },
+                { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power2.out" }
+            );
+            gsap.fromTo('#modal-backdrop',
+                { opacity: 0 },
+                { opacity: 1, duration: 0.3 }
+            );
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openBlogModal(post) {
+            const blogModal = document.getElementById('blog-modal');
+            const blogModalClose = document.getElementById('blog-modal-close');
+            const blogModalBackdrop = document.getElementById('blog-modal-backdrop');
+
+            const localized = DataManager.getLocalizedBlogPost(post);
+            const currentBlogId = CommentStorageManager.generateBlogId(localized.title);
+            window.currentBlogId = currentBlogId;
+
+            const modalImage = document.querySelector('#blog-modal-image img');
+            modalImage.setAttribute('data-src', Renderer.getImageUrl(post.imagePrompt));
+
+            if ('IntersectionObserver' in window) {
+                modalImage.onload = function() {
+                    modalImage.classList.add('loaded');
+                };
+                modalImage.src = Renderer.getImageUrl(post.imagePrompt);
+            } else {
+                modalImage.src = Renderer.getImageUrl(post.imagePrompt);
+            }
+
+            document.getElementById('blog-modal-category').textContent = localized.categoryLabel;
+            document.getElementById('blog-modal-date').textContent = post.date;
+            document.getElementById('blog-modal-title').textContent = localized.title;
+
+            const tagsContainer = document.getElementById('blog-modal-tags');
+            tagsContainer.innerHTML = '';
+            post.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'text-xs text-gray-dark dark:text-dark-text-muted';
+                span.textContent = '#' + tag;
+                tagsContainer.appendChild(span);
+            });
+
+            const contentBody = document.getElementById('blog-modal-content-body');
+            contentBody.innerHTML = marked.parse(localized.content);
+
+            updateBlogCommentsList();
+
+            blogModal.classList.remove('hidden');
+            gsap.fromTo('#blog-modal-content',
+                { opacity: 0, y: 50 },
+                { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+            );
+            gsap.fromTo('#blog-modal-backdrop',
+                { opacity: 0 },
+                { opacity: 1, duration: 0.3 }
+            );
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateBlogCommentsList() {
+            const commentsList = document.getElementById('comments-list');
+            const commentCount = document.getElementById('comment-count');
+
+            if (!window.currentBlogId) return;
+
+            const currentComments = CommentStorageManager.getComments(window.currentBlogId);
+
+            commentCount.textContent = currentComments.length;
+
+            if (currentComments.length === 0) {
+                commentsList.innerHTML = `<p class="text-center text-gray-dark dark:text-dark-text-muted py-8">${I18nManager.t('blog.comments.list.empty')}</p>`;
+            } else {
+                commentsList.innerHTML = currentComments.map(comment => `
+                    <div class="comment-item" data-comment-id="${comment.id}">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-sm font-bold text-black dark:text-white">${comment.name.charAt(0).toUpperCase()}</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-medium text-black dark:text-white">${comment.name}</span>
+                                        <span class="text-xs text-gray-dark dark:text-dark-text-muted">${comment.date}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="comment-edit-btn text-xs text-gray-dark dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors" data-comment-id="${comment.id}">
+                                            ${I18nManager.t('blog.comments.list.edit')}
+                                        </button>
+                                        <button class="comment-delete-btn text-xs text-red-500 hover:text-red-600 transition-colors" data-comment-id="${comment.id}">
+                                            ${I18nManager.t('blog.comments.list.delete')}
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-gray-dark dark:text-dark-text-muted font-light">${comment.content}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.comment-edit-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const commentId = this.getAttribute('data-comment-id');
+                        const comment = CommentStorageManager.getComment(window.currentBlogId, commentId);
+                        if (comment) {
+                            document.getElementById('comment-name').value = comment.name;
+                            document.getElementById('comment-email').value = comment.email;
+                            document.getElementById('comment-content').value = comment.content;
+                            window.editingCommentId = commentId;
+
+                            const submitBtn = document.querySelector('#comment-form button[type="submit"]');
+                            submitBtn.textContent = I18nManager.t('blog.comments.form.update');
+
+                            gsap.to(window, {
+                                duration: 0.5,
+                                scrollTo: { y: '#comment-form', offsetY: 100 }
+                            });
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.comment-delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const commentId = this.getAttribute('data-comment-id');
+                        if (confirm(I18nManager.t('blog.comments.list.confirmDelete'))) {
+                            CommentStorageManager.deleteComment(window.currentBlogId, commentId);
+                            updateBlogCommentsList();
+                        }
+                    });
+                });
+            }
+        }
+
+        window.openProjectModal = openProjectModal;
+        window.openBlogModal = openBlogModal;
+        window.updateBlogCommentsList = updateBlogCommentsList;
+
         // 评论存储管理器
         const CommentStorageManager = {
             STORAGE_KEY_PREFIX: 'portfolio_comments_',
@@ -1689,13 +2977,53 @@
             }
         };
 
-        // 等待 DOM 加载完成
-        document.addEventListener('DOMContentLoaded', function() {
-            // 注册 GSAP 插件
+        async function initApp() {
             gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-            
-            // 执行评论数据迁移
             CommentStorageManager.migrateData();
+            await I18nManager.init();
+            await DataManager.loadAll();
+            initPreloader();
+        }
+
+        function initLanguageSwitcher() {
+            const langToggle = document.getElementById('lang-toggle');
+            const langDropdown = document.getElementById('lang-dropdown');
+            const langOptions = document.querySelectorAll('.lang-option');
+
+            if (langToggle && langDropdown) {
+                langToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+
+                langOptions.forEach(option => {
+                    option.addEventListener('click', async function() {
+                        const lang = this.getAttribute('data-lang');
+                        await I18nManager.switchLanguage(lang);
+                        langDropdown.classList.add('hidden');
+                        
+                        if (window.initAnimations) {
+                            initAnimations();
+                        }
+                    });
+                });
+
+                document.addEventListener('click', function() {
+                    if (langDropdown && !langDropdown.classList.contains('hidden')) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+
+                langDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            initLanguageSwitcher();
+            FormManager.init();
 
             // ========== 预加载动�?==========
             function initPreloader() {
@@ -1749,6 +3077,10 @@
 
             // ========== 文字动画 ==========
             function initAnimations() {
+                if (window.Renderer && DataManager.isLoaded) {
+                    Renderer.renderAll();
+                }
+
                 // Hero 标题逐字动画
                 const heroTitle = document.getElementById('hero-title');
                 if (heroTitle) {
