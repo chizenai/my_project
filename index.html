@@ -640,13 +640,13 @@
                         </svg>
                     </button>
                 </div>
-                <a href="#hero" class="py-2 nav-link text-black dark:text-white">首页</a>
-                <a href="#portfolio" class="py-2 nav-link text-black dark:text-white">作品集</a>
-                <a href="#blog" class="py-2 nav-link text-black dark:text-white">博客</a>
-                <a href="#timeline" class="py-2 nav-link text-black dark:text-white">经历</a>
-                <a href="#skills" class="py-2 nav-link text-black dark:text-white">技能</a>
-                <a href="#about" class="py-2 nav-link text-black dark:text-white">关于我</a>
-                <a href="#contact" class="py-2 nav-link text-black dark:text-white">联系方式</a>
+                <a href="#hero" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.home">首页</a>
+                <a href="#portfolio" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.portfolio">作品集</a>
+                <a href="#blog" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.blog">博客</a>
+                <a href="#timeline" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.timeline">经历</a>
+                <a href="#skills" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.skills">技能</a>
+                <a href="#about" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.about">关于我</a>
+                <a href="#contact" class="py-2 nav-link text-black dark:text-white" data-i18n="navigation.contact">联系方式</a>
             </div>
         </div>
     </nav>
@@ -656,13 +656,13 @@
         <!-- Hero 区域 -->
         <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-24 bg-white dark:bg-dark-bg text-black dark:text-white">
             <div class="container mx-auto text-center max-w-4xl">
-                <h1 id="hero-title" class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
+                <h1 id="hero-title" class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight" data-i18n="hero.title">
                     创意设计师
                 </h1>
-                <p id="hero-subtitle" class="text-xl md:text-2xl font-light mb-12 max-w-2xl mx-auto animated-text">
+                <p id="hero-subtitle" class="text-xl md:text-2xl font-light mb-12 max-w-2xl mx-auto animated-text" data-i18n="hero.subtitle">
                     专注于用户体验与界面设计，创造简约而不简单的数字产品
                 </p>
-                <a href="#portfolio" class="inline-block px-8 py-4 border border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300 animated-text">
+                <a href="#portfolio" class="inline-block px-8 py-4 border border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300 animated-text" data-i18n="hero.cta">
                     查看作品集
                 </a>
             </div>
@@ -671,129 +671,13 @@
         <!-- 作品集区域 -->
         <section id="portfolio" class="py-24 px-6 bg-gray-light dark:bg-dark-bg">
             <div class="container mx-auto">
-                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">作品集</h2>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white" data-i18n="portfolio.title">作品集</h2>
                 <!-- 筛选标签栏 -->
                 <div class="flex flex-wrap justify-center gap-4 mb-16 animated-text">
-                    <button class="filter-btn px-6 py-2 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300" data-category="all">全部</button>
-                    <button class="filter-btn px-6 py-2 border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors duration-300" data-category="web">网站设计</button>
-                    <button class="filter-btn px-6 py-2 border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors duration-300" data-category="app">移动应用</button>
-                    <button class="filter-btn px-6 py-2 border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors duration-300" data-category="brand">品牌设计</button>
-                    <button class="filter-btn px-6 py-2 border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors duration-300" data-category="ui">界面设计</button>
+                    <!-- 动态渲染筛选按钮 -->
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- 作品集卡片1 -->
-                    <div class="portfolio-card perspective-1000" data-category="web">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20web%20design%20mockup%20black%20and%20white&image_size=square_hd" alt="项目1" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">简约网站设计</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">为科技初创公司设计的响应式网站</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">网站设计</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 作品集卡片2 -->
-                    <div class="portfolio-card perspective-1000" data-category="app">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20app%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目2" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">移动应用界面</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">健康追踪应用的用户界面设计</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">移动应用</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 作品集卡片3 -->
-                    <div class="portfolio-card perspective-1000" data-category="brand">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=brand%20identity%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目3" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">品牌标识设计</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">高端时尚品牌的视觉识别系统</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">品牌设计</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 作品集卡片4 -->
-                    <div class="portfolio-card perspective-1000" data-category="web">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ecommerce%20website%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目4" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">电商平台设计</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">极简风格的在线购物体验</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">网站设计</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 作品集卡片5 -->
-                    <div class="portfolio-card perspective-1000" data-category="ui">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dashboard%20ui%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目5" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">数据仪表盘</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">金融数据分析平台的界面设计</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">界面设计</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 作品集卡片6 -->
-                    <div class="portfolio-card perspective-1000" data-category="web">
-                        <div class="bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 preserve-3d">
-                            <div class="h-64 bg-gray-medium overflow-hidden">
-                                <div class="lazy-container">
-                                    <div class="lazy-placeholder lazy-loading">
-                                        <div class="lazy-spinner"></div>
-                                    </div>
-                                    <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=landing%20page%20design%20minimalist%20black%20white&image_size=square_hd" alt="项目6" class="lazy-image transition-transform duration-500 hover:scale-105">
-                                </div>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold mb-2 text-black dark:text-white">落地页设计</h3>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">产品发布的高转化落地页</p>
-                                <span class="inline-block mt-3 px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted">网站设计</span>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- 动态渲染作品集卡片 -->
                 </div>
             </div>
         </section>
@@ -801,170 +685,20 @@
         <!-- 博客区域 -->
         <section id="blog" class="py-24 px-6 bg-white dark:bg-dark-bg">
             <div class="container mx-auto">
-                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">博客</h2>
-                <p class="text-center text-lg font-light mb-12 animated-text text-gray-dark dark:text-dark-text-muted">分享设计思考、行业见解和技术文章</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white" data-i18n="blog.title">博客</h2>
+                <p class="text-center text-lg font-light mb-12 animated-text text-gray-dark dark:text-dark-text-muted" data-i18n="blog.subtitle">分享设计思考、行业见解和技术文章</p>
                 
                 <!-- 分类和标签筛选 -->
                 <div class="mb-12 animated-text">
-                    <div class="flex flex-wrap justify-center gap-3 mb-6">
-                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted">分类：</span>
-                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light active" data-category="all">全部</button>
-                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="设计">设计</button>
-                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="技术">技术</button>
-                        <button class="blog-category-btn tag px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light" data-category="行业">行业</button>
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <span class="text-sm font-medium text-gray-dark dark:text-dark-text-muted">标签：</span>
-                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light active" data-tag="all">全部</button>
-                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="UI/UX">UI/UX</button>
-                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="前端">前端</button>
-                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="设计系统">设计系统</button>
-                        <button class="blog-tag-btn tag px-3 py-1 border border-gray-medium dark:border-dark-border text-xs font-light" data-tag="趋势">趋势</button>
-                    </div>
+                    <!-- 动态渲染分类筛选 -->
+                </div>
+                <div class="mb-12 animated-text">
+                    <!-- 动态渲染标签筛选 -->
                 </div>
                 
                 <!-- 博客列表 -->
                 <div id="blog-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- 博客卡片 1 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX,设计系统">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20ui%20ux%20design%20workflow%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">设计</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-15</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">现代UI/UX设计流程的最佳实践</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">深入探讨从用户研究到原型设计再到用户测试的完整设计流程，分享实用的工具和方法...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#设计系统</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- 博客卡片 2 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端,设计系统">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20development%20code%20black%20white%20minimal&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">技术</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-10</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">使用Tailwind CSS构建可扩展的设计系统</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">如何利用Tailwind CSS的utility-first特性，配合自定义配置和插件，构建一套完整的企业级设计系统...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#前端</span>
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#设计系统</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- 博客卡片 3 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=design%20trends%202026%20abstract%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">行业</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-04-05</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">2026年设计趋势预测与分析</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">从极简主义到动态排版，从微交互到AI辅助设计，深度解析即将影响设计界的十大趋势...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#趋势</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- 博客卡片 4 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="设计" data-tags="UI/UX">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20experience%20research%20methodology%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">设计</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-28</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">用户研究方法论：从定性到定量</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">全面介绍用户访谈、可用性测试、问卷调查等研究方法，以及如何将研究结果转化为设计洞察...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- 博客卡片 5 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="技术" data-tags="前端">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20animation%20gsap%20code%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">技术</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-20</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">GSAP动画进阶技巧与性能优化</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">探索GSAP的高级特性，包括时间线管理、ScrollTrigger插件使用，以及如何确保动画性能不影响页面体验...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#前端</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- 博客卡片 6 -->
-                    <article class="blog-card bg-white dark:bg-dark-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer" data-category="行业" data-tags="趋势,UI/UX">
-                        <div class="h-48 bg-gray-medium overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20design%20tools%20future%20black%20white&image_size=square_hd" alt="博客封面" class="lazy-image transition-transform duration-500 hover:scale-105">
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">行业</span>
-                                <span class="text-xs font-light px-2 py-1 bg-gray-light dark:bg-dark-border text-gray-dark dark:text-dark-text-muted">2026-03-15</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-black dark:text-white">AI辅助设计：设计师的新伙伴</h3>
-                            <p class="text-gray-dark dark:text-dark-text-muted font-light mb-4 line-clamp-3">探讨AI工具如何改变设计工作流程，以及设计师如何利用AI提升效率而非被取代的实用策略...</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#趋势</span>
-                                <span class="text-xs text-gray-dark dark:text-dark-text-muted">#UI/UX</span>
-                            </div>
-                        </div>
-                    </article>
+                    <!-- 动态渲染博客卡片 -->
                 </div>
             </div>
         </section>
@@ -972,147 +706,11 @@
         <!-- 经历时间线区域 -->
         <section id="timeline" class="py-24 px-6 bg-gray-light dark:bg-dark-bg">
             <div class="container mx-auto max-w-4xl">
-                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">经历时间线</h2>
-                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted">工作经历、教育背景和项目里程碑</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white" data-i18n="timeline.title">经历时间线</h2>
+                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted" data-i18n="timeline.subtitle">工作经历、教育背景和项目里程碑</p>
                 
                 <div class="space-y-0">
-                    <!-- 时间线项 1 - 最新 -->
-                    <div class="timeline-item animated-text" data-expandable="true">
-                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">工作经历</span>
-                                    <h3 class="text-xl font-bold text-black dark:text-white">高级UI/UX设计师</h3>
-                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">创意科技公司</p>
-                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2024年至今</p>
-                                </div>
-                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="timeline-content hidden pl-4 pb-4">
-                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
-                                <h4 class="font-bold mb-3 text-black dark:text-white">主要职责</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>领导产品设计团队，负责核心产品的用户体验设计</li>
-                                    <li>建立并维护公司设计系统，统一品牌视觉语言</li>
-                                    <li>与产品经理、开发团队紧密协作，推动设计落地</li>
-                                    <li>开展用户研究和可用性测试，持续优化产品体验</li>
-                                </ul>
-                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">主要成就</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>主导产品改版，用户满意度提升35%</li>
-                                    <li>设计系统覆盖5个产品线，提升团队效率40%</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- 时间线项 2 -->
-                    <div class="timeline-item animated-text" data-expandable="true">
-                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">工作经历</span>
-                                    <h3 class="text-xl font-bold text-black dark:text-white">UI设计师</h3>
-                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">数字设计工作室</p>
-                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2021年 - 2024年</p>
-                                </div>
-                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="timeline-content hidden pl-4 pb-4">
-                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
-                                <h4 class="font-bold mb-3 text-black dark:text-white">主要职责</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>为多个客户项目提供UI设计服务</li>
-                                    <li>创建高保真原型和交互设计</li>
-                                    <li>参与客户沟通，理解需求并提供设计方案</li>
-                                </ul>
-                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">代表项目</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>某知名品牌官网改版设计</li>
-                                    <li>健康管理APP界面设计</li>
-                                    <li>金融数据仪表盘设计</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- 时间线项 3 - 教育背景 -->
-                    <div class="timeline-item animated-text" data-expandable="true">
-                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">教育背景</span>
-                                    <h3 class="text-xl font-bold text-black dark:text-white">视觉传达设计 学士</h3>
-                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">知名设计学院</p>
-                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2017年 - 2021年</p>
-                                </div>
-                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="timeline-content hidden pl-4 pb-4">
-                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
-                                <h4 class="font-bold mb-3 text-black dark:text-white">主修课程</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>平面设计基础</li>
-                                    <li>交互设计原理</li>
-                                    <li>用户体验设计</li>
-                                    <li>品牌视觉识别</li>
-                                    <li>动态图形设计</li>
-                                </ul>
-                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">荣誉成就</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>优秀毕业生</li>
-                                    <li>毕业设计获学院年度最佳作品</li>
-                                    <li>多次获得奖学金</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- 时间线项 4 - 项目里程碑 -->
-                    <div class="timeline-item animated-text" data-expandable="true">
-                        <div class="timeline-header cursor-pointer py-4 hover:bg-gray-50 dark:hover:bg-dark-card/50 transition-colors duration-300 rounded-lg px-4 -mx-4">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <span class="inline-block px-3 py-1 text-xs font-light border border-gray-medium dark:border-dark-border text-gray-dark dark:text-dark-text-muted mb-2">项目里程碑</span>
-                                    <h3 class="text-xl font-bold text-black dark:text-white">首个商业项目上线</h3>
-                                    <p class="text-gray-dark dark:text-dark-text-muted font-light">自由职业项目</p>
-                                    <p class="text-sm text-gray-dark dark:text-dark-text-muted mt-1">2020年</p>
-                                </div>
-                                <button class="timeline-expand-btn w-8 h-8 flex items-center justify-center border border-gray-medium dark:border-dark-border rounded-full transition-transform duration-300 text-black dark:text-white">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="timeline-content hidden pl-4 pb-4">
-                            <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
-                                <h4 class="font-bold mb-3 text-black dark:text-white">项目概述</h4>
-                                <p class="text-gray-dark dark:text-dark-text-muted font-light">为本地一家初创科技公司设计官网，这是我第一个独立完成的商业设计项目。</p>
-                                <h4 class="font-bold mt-6 mb-3 text-black dark:text-white">项目收获</h4>
-                                <ul class="space-y-2 text-gray-dark dark:text-dark-text-muted font-light">
-                                    <li>完整的客户沟通经验</li>
-                                    <li>从需求到上线的全流程理解</li>
-                                    <li>建立了商业设计的信心</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- 动态渲染时间线项 -->
                 </div>
             </div>
         </section>
@@ -1120,272 +718,88 @@
         <!-- 技能可视化区域 -->
         <section id="skills" class="py-24 px-6 bg-white dark:bg-dark-bg">
             <div class="container mx-auto max-w-6xl">
-                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white">技能专长</h2>
-                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted">以直观方式展示我的专业技能</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white" data-i18n="skills.title">技能专长</h2>
+                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted" data-i18n="skills.subtitle">以直观方式展示我的专业技能</p>
                 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                     <!-- 技能进度条 - 左侧 -->
                     <div class="animated-text">
-                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white">技能熟练程度</h3>
+                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white" data-i18n="skills.sections.proficiency">技能熟练程度</h3>
                         
                         <!-- 设计类技能 -->
-                        <div class="mb-8">
-                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">设计技能</h4>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">UI/UX 设计</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">95%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="95"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">视觉设计</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">90%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="90"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">交互设计</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">88%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="88"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">品牌设计</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">85%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="85"></div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="mb-8 skill-bars-design">
+                            <!-- 动态渲染设计技能 -->
                         </div>
                         
                         <!-- 开发类技能 -->
-                        <div>
-                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">开发技能</h4>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">HTML/CSS</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">92%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="92"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">JavaScript</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">80%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="80"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">React/Vue</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">75%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="75"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-2">
-                                        <span class="font-medium text-black dark:text-white">Tailwind CSS</span>
-                                        <span class="text-gray-dark dark:text-dark-text-muted">88%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-bar-fill" data-skill="88"></div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="skill-bars-dev">
+                            <!-- 动态渲染开发技能 -->
                         </div>
                     </div>
                     
-                    <!-- 雷达图 - 右侧 -->
+                    <!-- 技能雷达图 - 右侧 -->
                     <div class="animated-text">
-                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white">技能雷达图</h3>
+                        <h3 class="text-2xl font-bold mb-8 text-black dark:text-white" data-i18n="skills.sections.radar">技能雷达图</h3>
                         <div class="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm">
-                            <canvas id="skillRadarChart" width="400" height="400"></canvas>
+                            <canvas id="skills-radar" width="400" height="400"></canvas>
                         </div>
-                        
-                        <!-- 工具技能 -->
-                        <div class="mt-8">
-                            <h4 class="text-lg font-semibold mb-4 text-black dark:text-white">工具掌握</h4>
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">Fig</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">Figma</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">Ps</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">Photoshop</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">Ai</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">Illustrator</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">Ae</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">After Effects</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">XD</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">Adobe XD</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">熟练</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 bg-gray-light dark:bg-dark-border rounded-lg flex items-center justify-center">
-                                            <span class="text-xs font-bold text-black dark:text-white">VS</span>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-black dark:text-white">VS Code</p>
-                                            <p class="text-xs text-gray-dark dark:text-dark-text-muted">精通</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工具展示区域 -->
+                <div class="mt-16 animated-text">
+                    <h3 class="text-2xl font-bold mb-8 text-center text-black dark:text-white" data-i18n="skills.sections.tools">工具掌握</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <!-- 动态渲染工具卡片 -->
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 关于我区域 -->
-        <section id="about" class="py-24 px-6 bg-white dark:bg-dark-bg">
+        <section id="about" class="py-24 px-6 bg-gray-light dark:bg-dark-bg">
             <div class="container mx-auto max-w-4xl">
-                <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center animated-text text-black dark:text-white">关于我</h2>
-                <div class="flex flex-col md:flex-row items-center gap-12">
-                    <div class="w-full md:w-1/2">
-                        <div class="aspect-square bg-gray-light dark:bg-dark-card overflow-hidden">
-                            <div class="lazy-container">
-                                <div class="lazy-placeholder lazy-loading">
-                                    <div class="lazy-spinner"></div>
-                                </div>
-                                <img data-src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20photography%20black%20and%20white%20minimalist&image_size=square_hd" alt="个人照片" class="lazy-image">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <p class="text-lg font-light mb-6 animated-text text-black dark:text-white">
-                            我是一名专注于用户体验和界面设计的创意设计师，拥有超过5年的行业经验。我相信好的设计应该是隐形的，能够让用户自然地完成任务，而不是被设计本身所干扰。
-                        </p>
-                        <p class="text-lg font-light mb-6 animated-text text-black dark:text-white">
-                            我的设计理念是"少即是多"，通过极简的设计语言创造出富有层次感和深度的视觉体验。我擅长将复杂的问题简化，通过精心设计的交互和视觉元素，创造出既美观又实用的数字产品。
-                        </p>
-                        <div class="mt-8">
-                            <h3 class="text-xl font-bold mb-4 animated-text text-black dark:text-white">技能专长</h3>
-                            <div class="flex flex-wrap gap-3">
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">UI/UX 设计</span>
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">品牌设计</span>
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">交互设计</span>
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">响应式设计</span>
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">设计系统</span>
-                                <span class="px-4 py-2 border border-gray-medium dark:border-dark-border text-sm font-light animated-text text-gray-dark dark:text-dark-text-muted">原型设计</span>
-                            </div>
-                        </div>
-                    </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center animated-text text-black dark:text-white" data-i18n="about.title">关于我</h2>
+                
+                <div class="space-y-6 mb-12">
+                    <p class="text-lg font-light leading-relaxed animated-text text-black dark:text-white" data-i18n="about.intro.0">我是一名专注于用户体验和界面设计的创意设计师，拥有超过5年的行业经验。我相信好的设计应该是隐形的，能够让用户自然地完成任务，而不是被设计本身所干扰。</p>
+                    <p class="text-lg font-light leading-relaxed animated-text text-black dark:text-white" data-i18n="about.intro.1">我的设计理念是"少即是多"，通过极简的设计语言创造出富有层次感和深度的视觉体验。我擅长将复杂的问题简化，通过精心设计的交互和视觉元素，创造出既美观又实用的数字产品。</p>
+                </div>
+                
+                <h3 class="text-2xl font-bold mb-6 animated-text text-black dark:text-white" data-i18n="about.skills.title">技能专长</h3>
+                <div class="flex flex-wrap gap-3 mb-12">
+                    <!-- 动态渲染技能标签 -->
                 </div>
             </div>
         </section>
 
         <!-- 联系方式区域 -->
-        <section id="contact" class="py-24 px-6 bg-gray-light dark:bg-dark-bg">
-            <div class="container mx-auto max-w-4xl">
-                <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center animated-text text-black dark:text-white">联系方式</h2>
+        <section id="contact" class="py-24 px-6 bg-white dark:bg-dark-bg">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center animated-text text-black dark:text-white" data-i18n="contact.title">联系方式</h2>
+                <p class="text-center text-lg font-light mb-16 animated-text text-gray-dark dark:text-dark-text-muted" data-i18n="contact.intro">如果你有任何项目想法或合作意向，欢迎随时联系我。我会尽快回复你的消息。</p>
+                
                 <div class="flex flex-col md:flex-row gap-12">
-                    <div class="w-full md:w-1/2">
-                        <p class="text-lg font-light mb-8 animated-text text-black dark:text-white">
-                            如果你有任何项目想法或合作意向，欢迎随时联系我。我会尽快回复你的消息。
-                        </p>
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-4 animated-text">
-                                <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                </svg>
-                                <a href="mailto:hello@example.com" class="nav-link text-black dark:text-white">hello@example.com</a>
-                            </div>
-                            <div class="flex items-center gap-4 animated-text">
-                                <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                                </svg>
-                                <a href="tel:+86123456789" class="nav-link text-black dark:text-white">+86 123 456 789</a>
-                            </div>
-                            <div class="flex items-center gap-4 animated-text">
-                                <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                </svg>
-                                <span class="font-light text-black dark:text-white">中国，上海</span>
-                            </div>
+                    <div class="w-full md:w-1/2 space-y-8">
+                        <div class="flex items-center gap-4 animated-text">
+                            <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <a href="mailto:hello@example.com" class="nav-link text-black dark:text-white">hello@example.com</a>
                         </div>
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <form id="contact-form" class="space-y-6">
-                            <div>
-                                <label for="name" class="block text-sm font-light mb-2 text-black dark:text-white">姓名</label>
-                                <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light" required>
-                            </div>
-                            <div>
-                                <label for="email" class="block text-sm font-light mb-2 text-black dark:text-white">邮箱</label>
-                                <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light" required>
-                            </div>
-                            <div>
-                                <label for="message" class="block text-sm font-light mb-2 text-black dark:text-white">留言</label>
-                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 bg-white dark:bg-dark-card border border-gray-medium dark:border-dark-border text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors duration-300 font-light resize-none" required></textarea>
-                            </div>
-                            <button type="submit" class="w-full px-6 py-3 bg-black dark:bg-white text-white dark:text-black hover:bg-gray-dark dark:hover:bg-gray-medium transition-colors duration-300 font-light">
-                                发送消息
-                            </button>
-                        </form>
+                        <div class="flex items-center gap-4 animated-text">
+                            <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <a href="tel:+86123456789" class="nav-link text-black dark:text-white">+86 123 456 789</a>
+                        </div>
+                        <div class="flex items-center gap-4 animated-text">
+                            <svg class="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="font-light text-black dark:text-white" data-i18n="contact.contactInfo.location">中国，上海</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1394,12 +808,12 @@
         <!-- 页脚 -->
         <footer class="py-8 px-6 border-t border-gray-light dark:border-dark-border bg-white dark:bg-dark-bg">
             <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
-                <p class="text-sm font-light mb-4 md:mb-0 text-gray-dark dark:text-dark-text-muted">© 2026 个人作品集 保留所有权</p>
+                <p class="text-sm font-light mb-4 md:mb-0 text-gray-dark dark:text-dark-text-muted" data-i18n="footer.copyright">© 2026 个人作品集 保留所有权</p>
                 <div class="flex space-x-6">
-                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted">微博</a>
-                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted">微信</a>
-                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted">LinkedIn</a>
-                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted">Dribbble</a>
+                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted" data-i18n="footer.social.weibo">微博</a>
+                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted" data-i18n="footer.social.wechat">微信</a>
+                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted" data-i18n="footer.social.linkedin">LinkedIn</a>
+                    <a href="#" class="nav-link text-sm font-light text-gray-dark dark:text-dark-text-muted" data-i18n="footer.social.dribbble">Dribbble</a>
                 </div>
             </div>
         </footer>
@@ -1839,10 +1253,13 @@
             },
 
             renderPortfolio() {
-                const container = document.querySelector('#portfolio .grid.grid-cols-1');
-                const filterContainer = document.querySelector('#portfolio .flex.flex-wrap.justify-center.gap-4');
+                const container = document.querySelector('#portfolio .grid[class*="grid-cols-1"]');
+                const filterContainer = document.querySelector('#portfolio .flex.flex-wrap');
                 
-                if (!container || !DataManager.portfolioData) return;
+                if (!container || !DataManager.portfolioData) {
+                    console.warn('Portfolio container or data not found');
+                    return;
+                }
 
                 const lang = I18nManager.currentLang;
                 const portfolio = DataManager.portfolioData.portfolio;
@@ -1884,15 +1301,19 @@
 
             renderBlog() {
                 const container = document.getElementById('blog-list');
-                if (!container || !DataManager.blogData) return;
+                if (!container || !DataManager.blogData) {
+                    console.warn('Blog container or data not found');
+                    return;
+                }
 
                 const lang = I18nManager.currentLang;
                 const posts = DataManager.blogData.blogPosts;
                 const categories = DataManager.blogData.categories;
                 const tags = DataManager.blogData.tags;
 
-                const categoryContainer = document.querySelector('#blog .blog-category-btn').parentElement;
-                const tagContainer = document.querySelector('#blog .blog-tag-btn').parentElement;
+                const filterContainers = document.querySelectorAll('#blog .mb-12.animated-text');
+                const categoryContainer = filterContainers[0];
+                const tagContainer = filterContainers[1];
 
                 if (categoryContainer && categories) {
                     categoryContainer.innerHTML = `
@@ -2337,6 +1758,23 @@
                 this.contactForm = document.getElementById('contact-form');
                 if (this.contactForm) {
                     this.contactForm.addEventListener('submit', (e) => this.handleSubmit(e));
+                    
+                    ['name', 'email', 'message'].forEach(fieldId => {
+                        const field = document.getElementById(fieldId);
+                        if (field) {
+                            field.addEventListener('blur', () => {
+                                const errors = this.validateField(fieldId, field.value);
+                                this.showFieldError(fieldId, errors.length > 0 ? errors : []);
+                            });
+                            
+                            field.addEventListener('input', () => {
+                                const errors = this.validateField(fieldId, field.value);
+                                if (field.classList.contains('border-red-500')) {
+                                    this.showFieldError(fieldId, errors.length > 0 ? errors : []);
+                                }
+                            });
+                        }
+                    });
                 }
             },
 
@@ -3020,8 +2458,8 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            initApp();
+        document.addEventListener('DOMContentLoaded', async function() {
+            await initApp();
             initLanguageSwitcher();
             FormManager.init();
 
