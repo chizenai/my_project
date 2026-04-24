@@ -2420,7 +2420,6 @@
             CommentStorageManager.migrateData();
             await I18nManager.init();
             await DataManager.loadAll();
-            initPreloader();
         }
 
         function initLanguageSwitcher() {
@@ -2459,10 +2458,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', async function() {
-            await initApp();
-            initLanguageSwitcher();
-            FormManager.init();
-
             // ========== 预加载动�?==========
             function initPreloader() {
                 const preloader = document.getElementById('preloader');
