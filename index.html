@@ -1368,7 +1368,12 @@
                     </svg>
                 </button>
                 <div id="modal-image" class="w-full h-80 md:h-96 bg-gray-medium overflow-hidden">
-                    <img src="" alt="项目图片" class="w-full h-full object-cover">
+                    <div class="lazy-container">
+                        <div class="lazy-placeholder lazy-loading">
+                            <div class="lazy-spinner"></div>
+                        </div>
+                        <img data-src="" alt="项目图片" class="lazy-image">
+                    </div>
                 </div>
                 <div class="p-6 md:p-8">
                     <div class="flex flex-wrap items-center gap-4 mb-4">
@@ -2076,12 +2081,47 @@
                 portfolioCards.forEach(card => {
                     card.addEventListener('click', function() {
                         const title = this.querySelector('h3').textContent;
-                        const imageSrc = this.querySelector('img').src;
+                        const imageSrc = this.querySelector('img').getAttribute('data-src');
                         const project = projectsData[title];
                         
                         if (project) {
-                            // 填充模态框内容
+                            // 重置图片状态
+                            const modalContainer = modalImage.closest('.lazy-container');
+                            const modalPlaceholder = modalContainer.querySelector('.lazy-placeholder');
+                            
+                            // 重置状态
+                            modalImage.classList.remove('loaded', 'error');
+                            modalImage.style.opacity = '0';
+                            modalPlaceholder.style.display = 'flex';
+                            modalPlaceholder.innerHTML = `
+                                <div class="lazy-loading">
+                                    <div class="lazy-spinner"></div>
+                                </div>
+                            `;
+                            
+                            // 设置图片加载事件
+                            modalImage.onload = function() {
+                                modalImage.classList.add('loaded');
+                                modalImage.style.opacity = '1';
+                                modalPlaceholder.style.display = 'none';
+                            };
+                            
+                            modalImage.onerror = function() {
+                                modalImage.classList.add('error');
+                                modalPlaceholder.innerHTML = `
+                                    <div class="lazy-error">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                        <span class="text-sm">图片加载失败</span>
+                                    </div>
+                                `;
+                            };
+                            
+                            // 设置图片源
+                            modalImage.setAttribute('data-src', imageSrc);
                             modalImage.src = imageSrc;
+                            
                             modalCategory.textContent = project.category;
                             modalTitle.textContent = title;
                             modalDescription.textContent = project.description;
@@ -2392,15 +2432,18 @@
                     const email = document.getElementById('comment-email').value;
                     const content = document.getElementById('comment-content').value;
                     
+                    const isEditing = editingCommentId !== null;
+                    let saveSuccess = true;
+                    
                     if (editingCommentId) {
-                        CommentStorageManager.updateComment(currentBlogId, editingCommentId, {
+                        saveSuccess = CommentStorageManager.updateComment(currentBlogId, editingCommentId, {
                             name: name,
                             email: email,
                             content: content
                         });
                         editingCommentId = null;
                     } else {
-                        CommentStorageManager.addComment(currentBlogId, {
+                        saveSuccess = CommentStorageManager.addComment(currentBlogId, {
                             name: name,
                             email: email,
                             content: content,
@@ -2408,18 +2451,21 @@
                         });
                     }
                     
-                    updateCommentsList();
-                    commentForm.reset();
-                    
-                    const submitBtn = this.querySelector('button[type="submit"]');
-                    const originalText = submitBtn.textContent;
-                    submitBtn.textContent = editingCommentId ? '评论更新成功！' : '评论发表成功！';
-                    submitBtn.classList.add('bg-green-600');
-                    
-                    setTimeout(() => {
-                        submitBtn.textContent = '发表评论';
-                        submitBtn.classList.remove('bg-green-600');
-                    }, 2000);
+                    if (saveSuccess) {
+                        updateCommentsList();
+                        commentForm.reset();
+                        
+                        const submitBtn = this.querySelector('button[type="submit"]');
+                        submitBtn.textContent = isEditing ? '评论更新成功！' : '评论发表成功！';
+                        submitBtn.classList.add('bg-green-600');
+                        
+                        setTimeout(() => {
+                            submitBtn.textContent = '发表评论';
+                            submitBtn.classList.remove('bg-green-600');
+                        }, 2000);
+                    } else {
+                        alert('保存失败！存储空间可能已满，请尝试删除一些旧评论。');
+                    }
                 });
                 
                 function updateCommentsList() {
