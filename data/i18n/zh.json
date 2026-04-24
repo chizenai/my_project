@@ -1,0 +1,165 @@
+{
+  "language": "zh",
+  "languageName": "中文",
+  "htmlLang": "zh-CN",
+  "navigation": {
+    "home": "首页",
+    "portfolio": "作品集",
+    "blog": "博客",
+    "timeline": "经历",
+    "skills": "技能",
+    "about": "关于我",
+    "contact": "联系方式"
+  },
+  "search": {
+    "placeholder": "搜索...",
+    "results": "搜索结果",
+    "noResults": "请输入关键词进行搜索"
+  },
+  "hero": {
+    "title": "创意设计师",
+    "subtitle": "专注于用户体验与界面设计，创造简约而不简单的数字产品",
+    "cta": "查看作品集"
+  },
+  "portfolio": {
+    "title": "作品集",
+    "categories": {
+      "all": "全部",
+      "web": "网站设计",
+      "app": "移动应用",
+      "brand": "品牌设计",
+      "ui": "界面设计"
+    }
+  },
+  "blog": {
+    "title": "博客",
+    "subtitle": "分享设计思考、行业见解和技术文章",
+    "category": "分类：",
+    "tag": "标签：",
+    "categories": {
+      "all": "全部",
+      "design": "设计",
+      "tech": "技术",
+      "industry": "行业"
+    },
+    "comments": {
+      "title": "评论",
+      "form": {
+        "name": "昵称",
+        "email": "邮箱",
+        "content": "评论内容",
+        "submit": "发表评论",
+        "update": "更新评论",
+        "success": "评论发表成功！",
+        "updateSuccess": "评论更新成功！"
+      },
+      "list": {
+        "empty": "暂无评论，来发表第一条评论吧！",
+        "edit": "编辑",
+        "delete": "删除",
+        "confirmDelete": "确定要删除这条评论吗？"
+      }
+    }
+  },
+  "timeline": {
+    "title": "经历时间线",
+    "subtitle": "工作经历、教育背景和项目里程碑",
+    "details": {
+      "responsibilities": "主要职责",
+      "projects": "代表项目",
+      "courses": "主修课程",
+      "achievements": "荣誉成就",
+      "overview": "项目概述",
+      "learnings": "项目收获"
+    }
+  },
+  "skills": {
+    "title": "技能专长",
+    "subtitle": "以直观方式展示我的专业技能",
+    "sections": {
+      "proficiency": "技能熟练程度",
+      "radar": "技能雷达图",
+      "tools": "工具掌握"
+    },
+    "categories": {
+      "design": "设计技能",
+      "development": "开发技能"
+    }
+  },
+  "about": {
+    "title": "关于我",
+    "intro": [
+      "我是一名专注于用户体验和界面设计的创意设计师，拥有超过5年的行业经验。我相信好的设计应该是隐形的，能够让用户自然地完成任务，而不是被设计本身所干扰。",
+      "我的设计理念是\"少即是多\"，通过极简的设计语言创造出富有层次感和深度的视觉体验。我擅长将复杂的问题简化，通过精心设计的交互和视觉元素，创造出既美观又实用的数字产品。"
+    ],
+    "skills": {
+      "title": "技能专长",
+      "list": ["UI/UX 设计", "品牌设计", "交互设计", "响应式设计", "设计系统", "原型设计"]
+    }
+  },
+  "contact": {
+    "title": "联系方式",
+    "intro": "如果你有任何项目想法或合作意向，欢迎随时联系我。我会尽快回复你的消息。",
+    "form": {
+      "name": "姓名",
+      "email": "邮箱",
+      "message": "留言",
+      "submit": "发送消息",
+      "sending": "发送中...",
+      "success": "发送成功！",
+      "errors": {
+        "nameRequired": "请输入您的姓名",
+        "emailRequired": "请输入您的邮箱",
+        "emailInvalid": "请输入有效的邮箱地址",
+        "messageRequired": "请输入留言内容",
+        "messageTooShort": "留言内容至少需要10个字符",
+        "submissionFailed": "提交失败，请稍后重试",
+        "storageFull": "存储已满，请稍后重试"
+      }
+    },
+    "contactInfo": {
+      "location": "中国，上海"
+    }
+  },
+  "modal": {
+    "close": "关闭",
+    "projectDetails": "项目详情"
+  },
+  "footer": {
+    "copyright": "© 2026 个人作品集 保留所有权",
+    "social": {
+      "weibo": "微博",
+      "wechat": "微信",
+      "linkedin": "LinkedIn",
+      "dribbble": "Dribbble"
+    }
+  },
+  "backToTop": "返回顶部",
+  "theme": {
+    "light": "浅色模式",
+    "dark": "深色模式"
+  },
+  "languageSwitcher": {
+    "zh": "中文",
+    "en": "English"
+  },
+  "loading": {
+    "loading": "加载中...",
+    "imageError": "图片加载失败"
+  },
+  "api": {
+    "endpoints": {
+      "portfolio": "/api/portfolio",
+      "blog": "/api/blog",
+      "timeline": "/api/timeline",
+      "skills": "/api/skills",
+      "contact": "/api/contact",
+      "comments": "/api/comments"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-24",
+    "author": "Portfolio Admin"
+  }
+}

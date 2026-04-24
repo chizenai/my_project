@@ -1,0 +1,204 @@
+{
+  "timelineItems": [
+    {
+      "id": "timeline-1",
+      "type": "work",
+      "typeLabel": {
+        "zh": "工作经历",
+        "en": "Work Experience"
+      },
+      "title": {
+        "zh": "高级UI/UX设计师",
+        "en": "Senior UI/UX Designer"
+      },
+      "company": {
+        "zh": "创意科技公司",
+        "en": "Creative Tech Company"
+      },
+      "period": {
+        "zh": "2024年至今",
+        "en": "2024 - Present"
+      },
+      "isExpandable": true,
+      "details": {
+        "zh": {
+          "responsibilities": [
+            "负责公司核心产品的用户体验设计",
+            "建立和维护设计系统，确保设计一致性",
+            "指导初级设计师，参与团队技术分享",
+            "与产品团队紧密合作，参与产品战略规划"
+          ],
+          "projects": [
+            "企业级SaaS平台UI/UX重新设计",
+            "移动应用用户体验优化",
+            "设计系统标准化和文档化"
+          ]
+        },
+        "en": {
+          "responsibilities": [
+            "Lead UX design for company core products",
+            "Establish and maintain design system for consistency",
+            "Mentor junior designers and lead technical sharing",
+            "Collaborate closely with product team on strategy"
+          ],
+          "projects": [
+            "Enterprise SaaS platform UI/UX redesign",
+            "Mobile app UX optimization",
+            "Design system standardization and documentation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timeline-2",
+      "type": "work",
+      "typeLabel": {
+        "zh": "工作经历",
+        "en": "Work Experience"
+      },
+      "title": {
+        "zh": "UI设计师",
+        "en": "UI Designer"
+      },
+      "company": {
+        "zh": "数字设计工作室",
+        "en": "Digital Design Studio"
+      },
+      "period": {
+        "zh": "2021年 - 2024年",
+        "en": "2021 - 2024"
+      },
+      "isExpandable": true,
+      "details": {
+        "zh": {
+          "responsibilities": [
+            "为多个客户项目提供UI设计服务",
+            "创建高保真原型和交互设计",
+            "参与客户沟通，理解需求并提供设计方案"
+          ],
+          "projects": [
+            "某知名品牌官网改版设计",
+            "健康管理APP界面设计",
+            "金融数据仪表盘设计"
+          ]
+        },
+        "en": {
+          "responsibilities": [
+            "UI design services for multiple client projects",
+            "Create high-fidelity prototypes and interaction design",
+            "Participate in client communication and requirement gathering"
+          ],
+          "projects": [
+            "Well-known brand website redesign",
+            "Health management app UI design",
+            "Financial data dashboard design"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timeline-3",
+      "type": "education",
+      "typeLabel": {
+        "zh": "教育背景",
+        "en": "Education"
+      },
+      "title": {
+        "zh": "视觉传达设计 学士",
+        "en": "Bachelor of Visual Communication Design"
+      },
+      "company": {
+        "zh": "知名设计学院",
+        "en": "Renowned Design Academy"
+      },
+      "period": {
+        "zh": "2017年 - 2021年",
+        "en": "2017 - 2021"
+      },
+      "isExpandable": true,
+      "details": {
+        "zh": {
+          "courses": [
+            "平面设计基础",
+            "交互设计原理",
+            "用户体验设计",
+            "品牌视觉识别",
+            "动态图形设计"
+          ],
+          "achievements": [
+            "优秀毕业生",
+            "毕业设计获学院年度最佳作品",
+            "多次获得奖学金"
+          ]
+        },
+        "en": {
+          "courses": [
+            "Foundation of Graphic Design",
+            "Principles of Interaction Design",
+            "User Experience Design",
+            "Brand Visual Identity",
+            "Motion Graphics Design"
+          ],
+          "achievements": [
+            "Outstanding Graduate",
+            "Graduation Project: Academy Annual Best Work",
+            "Multiple Scholarship Recipient"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timeline-4",
+      "type": "milestone",
+      "typeLabel": {
+        "zh": "项目里程碑",
+        "en": "Project Milestone"
+      },
+      "title": {
+        "zh": "首个商业项目上线",
+        "en": "First Commercial Project Launched"
+      },
+      "company": {
+        "zh": "自由职业项目",
+        "en": "Freelance Project"
+      },
+      "period": {
+        "zh": "2020年",
+        "en": "2020"
+      },
+      "isExpandable": true,
+      "details": {
+        "zh": {
+          "overview": [
+            "为本地一家初创科技公司设计官网，这是我第一个独立完成的商业设计项目。"
+          ],
+          "learnings": [
+            "完整的客户沟通经验",
+            "从需求到上线的全流程理解",
+            "建立了商业设计的信心"
+          ]
+        },
+        "en": {
+          "overview": [
+            "Designed an official website for a local tech startup. This was my first independently completed commercial design project."
+          ],
+          "learnings": [
+            "Complete client communication experience",
+            "Understanding the full process from requirements to launch",
+            "Gained confidence in commercial design"
+          ]
+        }
+      }
+    }
+  ],
+  "types": [
+    { "id": "work", "label": { "zh": "工作经历", "en": "Work Experience" } },
+    { "id": "education", "label": { "zh": "教育背景", "en": "Education" } },
+    { "id": "milestone", "label": { "zh": "项目里程碑", "en": "Project Milestone" } }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-24",
+    "author": "Portfolio Admin"
+  }
+}

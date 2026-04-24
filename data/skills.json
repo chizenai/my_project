@@ -1,0 +1,98 @@
+{
+  "skillBars": {
+    "designSkills": [
+      {
+        "id": "ui-ux",
+        "name": { "zh": "UI/UX 设计", "en": "UI/UX Design" },
+        "level": 95
+      },
+      {
+        "id": "visual",
+        "name": { "zh": "视觉设计", "en": "Visual Design" },
+        "level": 90
+      },
+      {
+        "id": "interaction",
+        "name": { "zh": "交互设计", "en": "Interaction Design" },
+        "level": 88
+      },
+      {
+        "id": "brand",
+        "name": { "zh": "品牌设计", "en": "Brand Design" },
+        "level": 85
+      }
+    ],
+    "developmentSkills": [
+      {
+        "id": "html-css",
+        "name": { "zh": "HTML/CSS", "en": "HTML/CSS" },
+        "level": 92
+      },
+      {
+        "id": "javascript",
+        "name": { "zh": "JavaScript", "en": "JavaScript" },
+        "level": 80
+      },
+      {
+        "id": "react-vue",
+        "name": { "zh": "React/Vue", "en": "React/Vue" },
+        "level": 75
+      },
+      {
+        "id": "tailwind",
+        "name": { "zh": "Tailwind CSS", "en": "Tailwind CSS" },
+        "level": 88
+      }
+    ]
+  },
+  "radarChart": {
+    "labels": {
+      "zh": ["UI设计", "UX研究", "视觉设计", "前端开发", "交互设计", "品牌设计"],
+      "en": ["UI Design", "UX Research", "Visual Design", "Frontend Dev", "Interaction Design", "Brand Design"]
+    },
+    "data": [95, 88, 90, 80, 92, 85]
+  },
+  "tools": [
+    {
+      "id": "figma",
+      "name": "Figma",
+      "shortcut": "Fig",
+      "proficiency": { "zh": "精通", "en": "Expert" }
+    },
+    {
+      "id": "photoshop",
+      "name": "Photoshop",
+      "shortcut": "Ps",
+      "proficiency": { "zh": "精通", "en": "Expert" }
+    },
+    {
+      "id": "illustrator",
+      "name": "Illustrator",
+      "shortcut": "Ai",
+      "proficiency": { "zh": "熟练", "en": "Proficient" }
+    },
+    {
+      "id": "aftereffects",
+      "name": "After Effects",
+      "shortcut": "Ae",
+      "proficiency": { "zh": "熟练", "en": "Proficient" }
+    },
+    {
+      "id": "xd",
+      "name": "Adobe XD",
+      "shortcut": "XD",
+      "proficiency": { "zh": "熟练", "en": "Proficient" }
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "shortcut": "VS",
+      "proficiency": { "zh": "精通", "en": "Expert" }
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-24",
+    "author": "Portfolio Admin"
+  }
+}

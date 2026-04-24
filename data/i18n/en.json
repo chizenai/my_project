@@ -1,0 +1,165 @@
+{
+  "language": "en",
+  "languageName": "English",
+  "htmlLang": "en",
+  "navigation": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "blog": "Blog",
+    "timeline": "Timeline",
+    "skills": "Skills",
+    "about": "About Me",
+    "contact": "Contact"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "results": "Search Results",
+    "noResults": "Enter keywords to search"
+  },
+  "hero": {
+    "title": "Creative Designer",
+    "subtitle": "Focused on user experience and interface design, creating simple yet sophisticated digital products",
+    "cta": "View Portfolio"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "categories": {
+      "all": "All",
+      "web": "Web Design",
+      "app": "Mobile App",
+      "brand": "Brand Design",
+      "ui": "UI Design"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Sharing design thinking, industry insights, and technical articles",
+    "category": "Category:",
+    "tag": "Tag:",
+    "categories": {
+      "all": "All",
+      "design": "Design",
+      "tech": "Technology",
+      "industry": "Industry"
+    },
+    "comments": {
+      "title": "Comments",
+      "form": {
+        "name": "Nickname",
+        "email": "Email",
+        "content": "Comment",
+        "submit": "Post Comment",
+        "update": "Update Comment",
+        "success": "Comment posted successfully!",
+        "updateSuccess": "Comment updated successfully!"
+      },
+      "list": {
+        "empty": "No comments yet. Be the first to comment!",
+        "edit": "Edit",
+        "delete": "Delete",
+        "confirmDelete": "Are you sure you want to delete this comment?"
+      }
+    }
+  },
+  "timeline": {
+    "title": "Experience Timeline",
+    "subtitle": "Work experience, education background, and project milestones",
+    "details": {
+      "responsibilities": "Key Responsibilities",
+      "projects": "Representative Projects",
+      "courses": "Major Courses",
+      "achievements": "Honors & Achievements",
+      "overview": "Project Overview",
+      "learnings": "Key Learnings"
+    }
+  },
+  "skills": {
+    "title": "Skills & Expertise",
+    "subtitle": "Showcasing my professional skills in an intuitive way",
+    "sections": {
+      "proficiency": "Skill Proficiency",
+      "radar": "Skill Radar Chart",
+      "tools": "Tools Mastery"
+    },
+    "categories": {
+      "design": "Design Skills",
+      "development": "Development Skills"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "intro": [
+      "I'm a creative designer focused on user experience and interface design, with over 5 years of industry experience. I believe good design should be invisible, allowing users to complete tasks naturally without being distracted by the design itself.",
+      "My design philosophy is 'less is more'. I create visual experiences with depth and layering through a minimalist design language. I excel at simplifying complex problems and creating digital products that are both beautiful and practical through carefully designed interactions and visual elements."
+    ],
+    "skills": {
+      "title": "Skills & Expertise",
+      "list": ["UI/UX Design", "Brand Design", "Interaction Design", "Responsive Design", "Design System", "Prototyping"]
+    }
+  },
+  "contact": {
+    "title": "Contact Me",
+    "intro": "If you have any project ideas or collaboration opportunities, feel free to contact me. I will respond to your message as soon as possible.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Sent successfully!",
+      "errors": {
+        "nameRequired": "Please enter your name",
+        "emailRequired": "Please enter your email",
+        "emailInvalid": "Please enter a valid email address",
+        "messageRequired": "Please enter your message",
+        "messageTooShort": "Message must be at least 10 characters",
+        "submissionFailed": "Submission failed. Please try again later.",
+        "storageFull": "Storage full. Please try again later."
+      }
+    },
+    "contactInfo": {
+      "location": "Shanghai, China"
+    }
+  },
+  "modal": {
+    "close": "Close",
+    "projectDetails": "Project Details"
+  },
+  "footer": {
+    "copyright": "© 2026 Personal Portfolio. All rights reserved.",
+    "social": {
+      "weibo": "Weibo",
+      "wechat": "WeChat",
+      "linkedin": "LinkedIn",
+      "dribbble": "Dribbble"
+    }
+  },
+  "backToTop": "Back to Top",
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode"
+  },
+  "languageSwitcher": {
+    "zh": "中文",
+    "en": "English"
+  },
+  "loading": {
+    "loading": "Loading...",
+    "imageError": "Image failed to load"
+  },
+  "api": {
+    "endpoints": {
+      "portfolio": "/api/portfolio",
+      "blog": "/api/blog",
+      "timeline": "/api/timeline",
+      "skills": "/api/skills",
+      "contact": "/api/contact",
+      "comments": "/api/comments"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-24",
+    "author": "Portfolio Admin"
+  }
+}
